@@ -118,6 +118,10 @@
   }
   html {
     @apply scroll-smooth;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
   }
   body {
     @apply bg-background text-foreground;
@@ -125,8 +129,12 @@
 }
 
 ::selection {
-  color: #e2e8f0;
+  color: #0f172a;
   background: rgb(34 211 238 / 30%);
+}
+
+.dark ::selection {
+  color: #e2e8f0;
 }
 
 .studio-grid {
@@ -163,15 +171,15 @@
 
 .studio-art::after {
   inset: 9%;
-  border: 1px solid rgb(255 255 255 / 8%);
-  background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / 5%), transparent 58%);
+  border: 1px solid rgb(71 85 105 / 14%);
+  background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / 62%), transparent 58%);
 }
 
 .studio-art__orbit {
   position: absolute;
   top: 50%;
   left: 50%;
-  border: 1px solid rgb(255 255 255 / 10%);
+  border: 1px solid rgb(71 85 105 / 20%);
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(-28deg);
 }
@@ -190,7 +198,7 @@
 .studio-art__planet {
   position: absolute;
   z-index: 2;
-  border: 1px solid rgb(255 255 255 / 35%);
+  border: 1px solid rgb(255 255 255 / 70%);
   border-radius: 50%;
   box-shadow: 0 0 28px currentColor;
   animation: studio-float 7s ease-in-out infinite;
@@ -236,13 +244,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  border: 1px solid rgb(255 255 255 / 13%);
+  border: 1px solid rgb(255 255 255 / 70%);
   border-radius: 42% 58% 55% 45% / 48% 43% 57% 52%;
-  background: linear-gradient(145deg, rgb(30 41 59 / 92%), rgb(9 12 27 / 94%));
+  background: linear-gradient(145deg, rgb(255 255 255 / 96%), rgb(241 245 249 / 97%));
   box-shadow:
-    0 30px 100px rgb(0 0 0 / 45%),
-    inset 0 1px rgb(255 255 255 / 10%),
-    0 0 70px rgb(99 102 241 / 13%);
+    0 30px 100px rgb(15 23 42 / 14%),
+    inset 0 1px rgb(255 255 255 / 95%),
+    0 0 70px rgb(99 102 241 / 10%);
   transform: translate(-50%, -50%);
   animation: studio-morph 12s ease-in-out infinite;
 }
@@ -260,18 +268,18 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  border: 1px solid rgb(255 255 255 / 12%);
+  border: 1px solid rgb(71 85 105 / 16%);
   border-radius: 9999px;
-  background: rgb(9 12 27 / 78%);
+  background: rgb(255 255 255 / 88%);
   padding: 0.75rem 1rem;
-  box-shadow: 0 12px 35px rgb(0 0 0 / 28%);
+  box-shadow: 0 12px 35px rgb(15 23 42 / 12%);
   backdrop-filter: blur(14px);
 }
 
 .studio-art__label--top {
   top: 22%;
   left: 3%;
-  color: #e2e8f0;
+  color: #334155;
   font-size: 0.75rem;
   font-weight: 500;
 }
@@ -282,6 +290,39 @@
 }
 
 .studio-banner {
+  background: linear-gradient(125deg, rgb(255 255 255 / 92%), rgb(248 250 252 / 96%) 55%, rgb(240 249 255 / 92%));
+  box-shadow: 0 30px 100px rgb(15 23 42 / 8%);
+}
+
+.dark .studio-art::after {
+  border-color: rgb(255 255 255 / 8%);
+  background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / 5%), transparent 58%);
+}
+
+.dark .studio-art__orbit {
+  border-color: rgb(255 255 255 / 10%);
+}
+
+.dark .studio-art__core {
+  border-color: rgb(255 255 255 / 13%);
+  background: linear-gradient(145deg, rgb(30 41 59 / 92%), rgb(9 12 27 / 94%));
+  box-shadow:
+    0 30px 100px rgb(0 0 0 / 45%),
+    inset 0 1px rgb(255 255 255 / 10%),
+    0 0 70px rgb(99 102 241 / 13%);
+}
+
+.dark .studio-art__label {
+  border-color: rgb(255 255 255 / 12%);
+  background: rgb(9 12 27 / 78%);
+  box-shadow: 0 12px 35px rgb(0 0 0 / 28%);
+}
+
+.dark .studio-art__label--top {
+  color: #e2e8f0;
+}
+
+.dark .studio-banner {
   background: linear-gradient(125deg, rgb(15 23 42 / 95%), rgb(20 23 48 / 93%) 55%, rgb(10 25 37 / 95%));
   box-shadow: 0 30px 100px rgb(0 0 0 / 20%);
 }

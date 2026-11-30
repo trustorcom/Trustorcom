@@ -19,6 +19,7 @@
 - [Our game-first vision](#our-game-first-vision)
 - [What you will find here](#what-you-will-find-here)
 - [Repository purpose](#repository-purpose)
+- [Repository status](#repository-status)
 - [Technology stack](#technology-stack)
 - [Website features](#website-features)
 - [Getting started](#getting-started)
@@ -146,6 +147,31 @@ The repository currently provides:
 - Tailwind CSS styling
 - Automated lint, type-check, and build workflows
 
+## Repository status
+
+This repository is currently a public website project for an evolving game-company brand. It is not a playable game repository and it does not yet provide a confirmed catalog of released titles.
+
+The current application is a frontend-only presentation layer. It does not include a database, authentication system, production API, player account service, monetization system, or multiplayer backend.
+
+The following items are implemented only when explicitly present in the source code:
+
+- Public pages and responsive navigation
+- Static projects and editorial content
+- Shared React components
+- Next.js metadata and optimized images
+- Lint, type-check, and build automation
+
+The following items should not be described as implemented until their source code or official documentation exists:
+
+- Downloadable or browser-playable games
+- Release schedules and platforms
+- Game engines or graphics technology
+- Multiplayer and matchmaking services
+- Account creation and login
+- In-game purchases and digital wallets
+- Backend infrastructure or live player analytics
+- A published software license
+
 ## Technology stack
 
 | Area | Technology |
@@ -191,6 +217,26 @@ The project includes shared components for:
 - Protocol and ecosystem sections
 - About information
 - Header and footer content
+
+### App Router architecture
+
+The application uses Next.js App Router conventions. Routes and layouts live together under `src/app`, allowing the website to keep navigation, metadata, loading behavior, and page composition in one framework-native structure.
+
+Server Components are preferred unless browser state or an interactive browser API is required. When a component uses hooks, event handlers, or browser-only APIs, it should be isolated behind a focused `"use client"` boundary.
+
+### Motion and visual identity
+
+Framer Motion provides entrance and transition effects, while Tailwind CSS defines spacing, typography, gradients, borders, and responsive behavior. Motion should remain subtle and purposeful. Interface animations must not block navigation, content discovery, or keyboard interaction.
+
+### Asset handling
+
+Images are rendered through Next.js image utilities where possible. Decorative and meaningful artwork should be handled consistently:
+
+- Use static dimensions or fill containers with deliberate aspect ratios
+- Define sensible image sizes for responsive breakpoints
+- Provide descriptive alternative text for informative images
+- Use empty alternative text for purely decorative artwork
+- Keep image filenames and directories predictable
 
 ### Structured public content
 
@@ -367,6 +413,23 @@ Global metadata is defined in `src/app/layout.tsx`. Update page titles and descr
 ### External links
 
 Every external link should lead to an official or approved destination. Validate links periodically and use `noopener noreferrer` for newly opened third-party tabs.
+
+## Public release checklist
+
+Before publishing a major website or company update, verify the following items:
+
+- [ ] Confirmed product and company names are used consistently
+- [ ] Every public claim is supported by approved information
+- [ ] Game titles, release dates, platforms, and ratings are accurate
+- [ ] Store, support, trailer, and community links are correct
+- [ ] Desktop, tablet, and mobile layouts have been reviewed
+- [ ] Keyboard navigation and focus behavior have been tested
+- [ ] Images include appropriate alternative text
+- [ ] Placeholder, draft, and sample content are removed
+- [ ] Privacy and cookie requirements are reviewed
+- [ ] Accessibility, legal, and brand stakeholders have approved relevant copy
+- [ ] Secrets and private configuration are excluded from the repository
+- [ ] Lint, type-check, and production build pass successfully
 
 ## Development workflow
 

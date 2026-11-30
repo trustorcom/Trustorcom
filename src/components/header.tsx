@@ -1,8 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { navbars } from "~/constants/navbars";
 import { images } from "~/public/images";
@@ -10,6 +11,18 @@ import { publicRouters } from "~/constants/routers";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isMenuOpen]);
 
   const toggleMenu = () => {
     setIsMenuOpen((open) => !open);
@@ -26,8 +39,8 @@ export default function Header() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 sm:pt-4"
     >
-      <div className="mx-auto max-w-7xl rounded-2xl border border-white/[0.09] bg-slate-950/75 px-4 shadow-2xl shadow-black/20 backdrop-blur-xl sm:px-6">
-        <div className="flex h-14 items-center justify-between sm:h-16">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200/90 bg-white/90 px-4 shadow-[0_12px_40px_rgba(15,23,42,0.08)] backdrop-blur-xl transition-colors dark:border-white/[0.09] dark:bg-slate-950/80 dark:shadow-[0_16px_44px_rgba(0,0,0,0.24)] sm:px-5">
+        <div className="relative flex h-14 items-center justify-between sm:h-16">
           <motion.section
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -36,36 +49,58 @@ export default function Header() {
           >
             <Link href={publicRouters.home} aria-label="Trustorcom home" className="flex items-center gap-2.5">
               <Image className="h-9 w-9" src={images.logo} alt="" />
-              <p className="text-lg font-semibold tracking-tight text-white sm:text-xl">Trustorcom</p>
+              <p className="text-lg font-semibold tracking-tight text-slate-950 dark:text-white sm:text-xl">Trustorcom</p>
             </Link>
           </motion.section>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-            {navbars.map((navbar) => (
-              <Link
-                href={navbar.href}
-                key={navbar.id}
-                className="rounded-full px-4 py-2 text-sm font-medium text-slate-300 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
-              >
-                {navbar.title}
-              </Link>
-            ))}
+          <nav
+            aria-label="Primary navigation"
+            className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex"
+          >
+            {navbars.map((navbar) => {
+              const route = navbar.href.split("#")[0];
+              const isActive =
+                navbar.href === "/#approach"
+                  ? pathname === "/"
+                  : route === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(route);
+
+              return (
+                <Link
+                  href={navbar.href}
+                  key={navbar.id}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:focus-visible:ring-cyan-200 ${
+                    isActive
+                      ? "bg-slate-100 text-slate-950 dark:bg-white/10 dark:text-white"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                  }`}
+                >
+                  {navbar.title}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="hidden items-center md:flex">
             <Link
               href="/about"
-              className="ml-2 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-300 to-amber-200 px-4 py-2 text-sm font-semibold text-slate-950 transition-all hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-100 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+              className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-white dark:text-slate-950 dark:hover:bg-cyan-100 dark:focus-visible:ring-cyan-200 dark:focus-visible:ring-offset-slate-950"
             >
               <span>Meet the studio</span>
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
-          </nav>
+          </div>
 
-          <div className="md:hidden">
+          <div className="flex items-center md:hidden">
             <button
               onClick={toggleMenu}
               type="button"
               aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMenuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
+              aria-controls="primary-navigation"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-cyan-200"
             >
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -79,7 +114,7 @@ export default function Header() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
             id="primary-navigation"
-            className="border-t border-white/10 pb-4 md:hidden"
+            className="border-t border-slate-200 pb-4 transition-colors dark:border-white/10 md:hidden"
           >
             <div className="space-y-3 pt-3">
               <nav aria-label="Mobile navigation" className="space-y-1">
@@ -89,7 +124,7 @@ export default function Header() {
                       href={navbar.href}
                       key={navbar.id}
                       onClick={closeMenu}
-                      className="block rounded-xl px-4 py-3 font-medium text-slate-300 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
+                      className="block rounded-xl px-4 py-3 font-medium text-slate-600 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-cyan-200"
                     >
                       {navbar.title}
                     </Link>
@@ -97,7 +132,7 @@ export default function Header() {
                 })}
               </nav>
 
-              <div className="border-t border-white/10 pt-3">
+              <div className="border-t border-slate-200 pt-3 dark:border-white/10">
                 <Link
                   href="/about"
                   onClick={closeMenu}
