@@ -25,4 +25,14 @@ export const navbars: NavbarItem[] = [
     title: "Careers",
     href: "/careers",
   },
+  {
+    id: 5,
+    title: "How We Hire",
+    href: "/howwehire",
+  },
+  {
+    id: 6,
+    title: "Life",
+    href: "/life",
+  },
 ];

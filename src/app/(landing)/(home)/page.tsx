@@ -50,7 +50,7 @@ export default function LandingPage() {
     <main>
       <section
         id="home"
-        className="relative isolate overflow-hidden px-6 pb-20 pt-32 sm:px-8 sm:pb-24 sm:pt-36 lg:px-12 lg:pb-28"
+        className="relative isolate overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-36 lg:px-12 lg:pb-28"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="studio-grid absolute inset-0 opacity-35" />
@@ -58,33 +58,48 @@ export default function LandingPage() {
           <div className="absolute bottom-[-14rem] left-[-10rem] h-[30rem] w-[30rem] rounded-full bg-cyan-400/10 blur-[110px] dark:bg-cyan-500/[0.07]" />
         </div>
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-orange-700 dark:text-orange-200">
+            <p className="inline-flex items-center gap-2 rounded-full border border-orange-300/40 bg-white/70 px-3.5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.19em] text-orange-800 shadow-sm backdrop-blur dark:border-orange-200/15 dark:bg-white/[0.04] dark:text-orange-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-orange-400 shadow-[0_0_12px_rgba(251,146,60,0.8)]" />
               Trustorcom Game Studio
             </p>
-            <h1 className="mt-5 max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] text-slate-950 dark:text-white sm:text-6xl lg:text-[5.25rem]">
+            <h1 className="mt-6 max-w-3xl text-[3.25rem] font-semibold leading-[0.94] tracking-[-0.065em] text-slate-950 dark:text-white sm:text-6xl lg:text-[4.75rem] xl:text-[5.25rem]">
               We create play
               <span className="studio-gradient-text mt-2 block">that brings people together.</span>
             </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300 sm:text-xl">
+            <p className="mt-7 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg sm:leading-8">
               Trustorcom is a game company combining technology, storytelling, art, and community to build accessible digital experiences for
               curious players.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/about"
-                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-orange-300 to-amber-200 px-7 font-semibold text-slate-950 shadow-[0_12px_40px_rgba(251,146,60,0.16)] transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
+                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-slate-950 px-7 font-semibold text-white shadow-[0_16px_40px_rgba(15,23,42,0.16)] transition hover:-translate-y-0.5 hover:bg-violet-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-white dark:text-slate-950 dark:hover:bg-cyan-100 dark:focus-visible:ring-cyan-200 dark:focus-visible:ring-offset-slate-950"
               >
                 Meet the studio
                 <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/games"
-                className="inline-flex min-h-14 items-center justify-center rounded-full border border-slate-300 bg-white/75 px-7 font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:border-white/30 dark:hover:bg-white/[0.08] dark:focus-visible:ring-cyan-200 dark:focus-visible:ring-offset-slate-950"
+                className="inline-flex min-h-14 items-center justify-center rounded-full border border-slate-300 bg-white/75 px-7 font-semibold text-slate-800 backdrop-blur transition hover:-translate-y-0.5 hover:border-slate-400 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:border-white/30 dark:hover:bg-white/[0.08] dark:focus-visible:ring-cyan-200 dark:focus-visible:ring-offset-slate-950"
               >
                 Explore our games
               </Link>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
+                Player-first design
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" />
+                Community-led
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
+                Accessible play
+              </span>
             </div>
           </div>
 
@@ -212,7 +227,7 @@ export default function LandingPage() {
           <div className="space-y-4 text-sm text-slate-300">
             <p className="flex items-start gap-3">
               <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-orange-300" />
-              Ho Chi Minh City, Vietnam
+              Bãi Cháy, Hạ Long, Việt Nam
             </p>
             <Link href="/careers" className="flex items-center gap-3 text-white transition-colors hover:text-cyan-200">
               <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-orange-300" />

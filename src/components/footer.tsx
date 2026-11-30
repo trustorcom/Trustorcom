@@ -77,7 +77,7 @@ export default function Footer() {
         <div>
           <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-900 dark:text-slate-200">Studio</h2>
           <div className="mt-5 space-y-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
-            <p>Ho Chi Minh City, Vietnam</p>
+            <p>Bãi Cháy, Hạ Long, Việt Nam</p>
             <Link
               href="/careers"
               className="group inline-flex items-center gap-1.5 font-medium text-slate-900 transition-colors hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:text-slate-200 dark:hover:text-cyan-200 dark:focus-visible:ring-cyan-200"

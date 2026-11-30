@@ -6,7 +6,7 @@ import { images } from "~/public/images";
 
 export const metadata: Metadata = {
   title: "Products | Trustorcom",
-  description: "Explore the games and interactive experiences created by Trustorcom.",
+  description: "Explore Trustorcom's game, AI, and blockchain product collections.",
 };
 
 const products = [
@@ -69,42 +69,24 @@ const categories = [
     title: "Games",
     description: "Playable worlds designed around imagination and connection.",
     icon: Gamepad2,
+    image: images.landing01,
+    label: "Play & imagination",
   },
   {
     id: "ai",
     title: "AI",
     description: "Practical AI experiences that help people create and work smarter.",
     icon: BrainCircuit,
+    image: images.landing02,
+    label: "Create & assist",
   },
   {
     id: "blockchain",
     title: "Blockchain",
     description: "Trust-focused products for transparent digital experiences.",
     icon: Blocks,
-  },
-];
-
-const technologyProducts = [
-  {
-    category: "AI",
-    title: "Creative Assistant",
-    status: "Exploring",
-    description: "A concept assistant for turning ideas into clear prompts, plans, and reusable creative content.",
-    highlights: ["Creative workflows", "Content assistance", "Human-first design"],
-  },
-  {
-    category: "AI",
-    title: "Player Insights",
-    status: "Exploring",
-    description: "A concept platform for understanding player behavior and improving game experiences responsibly.",
-    highlights: ["Behavioral insights", "Player feedback", "Privacy by design"],
-  },
-  {
-    category: "Blockchain",
-    title: "Trust Ledger",
-    status: "Concept",
-    description: "A transparent records and verification concept for collaboration, assets, and digital ownership.",
-    highlights: ["Verifiable records", "Digital ownership", "Clear audit trail"],
+    image: images.landing03,
+    label: "Verify & own",
   },
 ];
 
@@ -121,11 +103,11 @@ export default function ProductsPage() {
               Our products
             </span>
             <h1 className="mt-7 text-[clamp(3.2rem,7vw,6.2rem)] font-semibold leading-[0.94] tracking-[-0.065em] text-slate-950 dark:text-white">
-              Experiences built
-              <span className="studio-gradient-text mt-2 block">for memorable play.</span>
+              Products built
+              <span className="studio-gradient-text mt-2 block">for play, creativity, and trust.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300 sm:text-xl">
-              Discover games and technology products across AI, blockchain, and interactive experiences.
+              Explore our game projects and dedicated collections of AI and blockchain products.
             </p>
           </div>
         </div>
@@ -133,17 +115,39 @@ export default function ProductsPage() {
 
       <section aria-label="Product categories" className="px-6 pb-12 sm:px-8 lg:px-12">
         <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-3">
-          {categories.map(({ id, title, description, icon: Icon }) => (
+          {categories.map(({ id, title, description, icon: Icon, image, label }) => (
             <Link
               key={id}
-              href={id === "games" ? "/games" : `#${id}`}
-              className="group rounded-3xl border border-slate-200 bg-white/75 p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl dark:border-white/[0.09] dark:bg-slate-900/55 dark:hover:border-white/20"
+              href={`/${id}`}
+              className="group overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white/75 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:border-white/[0.09] dark:bg-slate-900/55 dark:hover:border-white/20 dark:focus-visible:ring-cyan-200"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.05]">
-                <Icon aria-hidden="true" className="h-5 w-5 text-violet-700 dark:text-violet-200" />
-              </span>
-              <h2 className="mt-5 text-xl font-semibold text-slate-950 dark:text-white">{title}</h2>
-              <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">{description}</p>
+              <div className="relative aspect-[16/8] overflow-hidden bg-slate-100 dark:bg-slate-950">
+                <Image
+                  src={image}
+                  alt={`${title} product category`}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/5 to-transparent" />
+                <span className="absolute bottom-4 left-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/90">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
+                  {label}
+                </span>
+              </div>
+              <div className="p-6">
+                <div className="flex items-center justify-between">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.05]">
+                    <Icon aria-hidden="true" className="h-5 w-5 text-violet-700 dark:text-violet-200" />
+                  </span>
+                  <ArrowRight aria-hidden="true" className="h-5 w-5 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-violet-600 dark:group-hover:text-cyan-200" />
+                </div>
+                <h2 className="mt-5 text-xl font-semibold text-slate-950 dark:text-white">{title}</h2>
+                <p className="mt-2 min-h-14 text-sm leading-7 text-slate-600 dark:text-slate-400">{description}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+                  Explore {title.toLowerCase()}
+                </span>
+              </div>
             </Link>
           ))}
         </div>
@@ -212,64 +216,6 @@ export default function ProductsPage() {
                     </div>
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="ai" aria-labelledby="ai-products-heading" className="scroll-mt-28 border-t border-slate-200 px-6 py-16 dark:border-white/[0.08] sm:px-8 sm:py-20 lg:px-12">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-9">
-            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-violet-800 dark:text-violet-200">AI</span>
-            <h2 id="ai-products-heading" className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-slate-950 dark:text-white sm:text-4xl">
-              Intelligent experiences
-            </h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2">
-            {technologyProducts.filter((product) => product.category === "AI").map((product) => (
-              <article key={product.title} className="rounded-[2rem] border border-slate-200 bg-white/75 p-7 dark:border-white/[0.09] dark:bg-slate-900/55 sm:p-8">
-                <span className="rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-800 dark:border-violet-300/15 dark:bg-violet-300/10 dark:text-violet-200">
-                  {product.status}
-                </span>
-                <h3 className="mt-5 text-2xl font-semibold text-slate-950 dark:text-white">{product.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-400">{product.description}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {product.highlights.map((highlight) => (
-                    <li key={highlight} className="rounded-full border border-slate-200 px-3 py-1.5 text-xs text-slate-600 dark:border-white/10 dark:text-slate-300">
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="blockchain" aria-labelledby="blockchain-products-heading" className="scroll-mt-28 border-t border-slate-200 px-6 py-16 dark:border-white/[0.08] sm:px-8 sm:py-20 lg:px-12">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-9">
-            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-800 dark:text-cyan-200">Blockchain</span>
-            <h2 id="blockchain-products-heading" className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-slate-950 dark:text-white sm:text-4xl">
-              Transparent digital products
-            </h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2">
-            {technologyProducts.filter((product) => product.category === "Blockchain").map((product) => (
-              <article key={product.title} className="rounded-[2rem] border border-slate-200 bg-white/75 p-7 dark:border-white/[0.09] dark:bg-slate-900/55 sm:p-8">
-                <span className="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-800 dark:border-cyan-300/15 dark:bg-cyan-300/10 dark:text-cyan-200">
-                  {product.status}
-                </span>
-                <h3 className="mt-5 text-2xl font-semibold text-slate-950 dark:text-white">{product.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-400">{product.description}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {product.highlights.map((highlight) => (
-                    <li key={highlight} className="rounded-full border border-slate-200 px-3 py-1.5 text-xs text-slate-600 dark:border-white/10 dark:text-slate-300">
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
               </article>
             ))}
           </div>

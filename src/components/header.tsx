@@ -37,7 +37,7 @@ export default function Header() {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 sm:pt-4"
+      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
     >
       <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200/90 bg-white/90 px-4 shadow-[0_12px_40px_rgba(15,23,42,0.08)] backdrop-blur-xl transition-colors dark:border-white/[0.09] dark:bg-slate-950/80 dark:shadow-[0_16px_44px_rgba(0,0,0,0.24)] sm:px-5">
         <div className="relative flex h-14 items-center justify-between sm:h-16">
@@ -55,7 +55,7 @@ export default function Header() {
 
           <nav
             aria-label="Primary navigation"
-            className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex"
+            className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 md:flex lg:gap-1"
           >
             {navbars.map((navbar) => {
               const route = navbar.href.split("#")[0];
@@ -71,7 +71,7 @@ export default function Header() {
                   href={navbar.href}
                   key={navbar.id}
                   aria-current={isActive ? "page" : undefined}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:focus-visible:ring-cyan-200 ${
+                  className={`whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:focus-visible:ring-cyan-200 lg:px-3 lg:text-sm ${
                     isActive
                       ? "bg-slate-100 text-slate-950 dark:bg-white/10 dark:text-white"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
