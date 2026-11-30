@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gamepad2, Heart, MapPin, Phone, Sparkles, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Gamepad2, Heart, MapPin, Phone, Sparkles, Users } from "lucide-react";
 import { motion, MotionConfig } from "framer-motion";
+import GameArtwork from "~/components/game-artwork";
+import { games } from "~/databases/games";
 import { images } from "~/public/images";
 
 const services = [
@@ -51,6 +53,14 @@ const journey = [
   },
 ];
 
+const featuredGames = games.map((game) => ({
+  ...game,
+  homeDescription:
+    game.visual === "nebula"
+      ? "Follow a trail through strange and beautiful worlds, where curiosity leads the way and every choice nudges the story forward."
+      : "Build a team, experiment with skill combinations, and find your own strategy in a world shaped by tactical role-playing.",
+}));
+
 export default function LandingPage() {
   const reveal = {
     initial: { opacity: 0, y: 28 },
@@ -61,7 +71,7 @@ export default function LandingPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <main>
+      <main>
       <section
         id="home"
         className="relative isolate overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-36 lg:px-12 lg:pb-28"
@@ -204,6 +214,70 @@ export default function LandingPage() {
               Shared experiences
             </motion.div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden border-y border-slate-200/80 bg-white/55 px-6 py-20 dark:border-white/[0.07] dark:bg-slate-950/25 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-36 top-[-10rem] h-[28rem] w-[28rem] rounded-full bg-violet-400/[0.08] blur-[100px] dark:bg-violet-500/[0.08]" />
+        <div className="relative mx-auto max-w-7xl">
+          <motion.div {...reveal} className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-orange-700 dark:text-orange-200">Worlds in progress</p>
+              <h2 className="mt-4 text-4xl font-semibold tracking-[-0.05em] text-slate-950 dark:text-white sm:text-5xl">
+                A first look at what we&apos;re creating
+              </h2>
+            </div>
+            <div className="max-w-lg md:pb-1">
+              <p className="text-base leading-7 text-slate-600 dark:text-slate-400">
+                Each project starts with a spark: a new world to explore, a fresh way to play, or a story worth sharing. Here are a couple of
+                ideas taking shape at the studio.
+              </p>
+              <Link
+                href="/games"
+                className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-slate-950 transition-colors hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:text-white dark:hover:text-cyan-200 dark:focus-visible:ring-cyan-200"
+              >
+                Explore all projects
+                <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </motion.div>
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            {featuredGames.map((game, index) => (
+              <motion.article
+                key={game.slug}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ duration: 0.62, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                className="group rounded-[1.75rem] border border-slate-200 bg-white p-3 shadow-[0_12px_42px_rgba(15,23,42,0.045)] transition duration-300 hover:-translate-y-1 hover:border-violet-300/70 hover:shadow-[0_24px_70px_rgba(79,70,229,0.12)] dark:border-white/10 dark:bg-slate-900/70 dark:shadow-none dark:hover:border-violet-300/30 dark:hover:shadow-[0_24px_70px_rgba(79,70,229,0.12)] sm:p-4"
+              >
+                <div className="relative">
+                  <GameArtwork visual={game.visual} number={game.number} />
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-slate-950/65 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_10px_rgba(252,211,77,0.8)]" />
+                    In development
+                  </span>
+                  <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-slate-950/55 px-3 py-1.5 text-[0.65rem] font-medium text-white/85 backdrop-blur-md">
+                    {game.visual === "nebula" ? "Adventure · Action" : "Strategy · RPG"}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-5 px-3 pb-3 pt-5 sm:flex-row sm:items-end sm:justify-between sm:px-4 sm:pb-4">
+                  <div className="max-w-md">
+                    <h3 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">{game.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{game.homeDescription}</p>
+                  </div>
+                  <Link
+                    href={`/games/${game.slug}`}
+                    aria-label={`Discover ${game.title}`}
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center self-start rounded-full border border-slate-200 text-slate-700 transition duration-200 group-hover:border-violet-300 group-hover:bg-violet-50 group-hover:text-violet-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:border-white/10 dark:text-slate-200 dark:group-hover:border-violet-200/30 dark:group-hover:bg-violet-300/10 dark:group-hover:text-violet-100 dark:focus-visible:ring-cyan-200 sm:self-auto"
+                  >
+                    <ArrowUpRight aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+                </div>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </section>
 

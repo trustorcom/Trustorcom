@@ -59,7 +59,7 @@ const sharingCards = [
 export default function LifePage() {
   return (
     <main className="overflow-hidden pt-20">
-      <section className="relative isolate overflow-hidden px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-16 lg:px-12 lg:pt-20">
+      <section className="relative isolate overflow-hidden px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:px-12 lg:pt-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="studio-grid absolute inset-0 opacity-30" />
           <div className="absolute -right-32 top-[-8rem] h-[30rem] w-[30rem] rounded-full bg-violet-400/10 blur-[110px] dark:bg-violet-600/10" />
@@ -67,50 +67,61 @@ export default function LifePage() {
         </div>
 
         <div className="mx-auto max-w-7xl">
-          <header className="mx-auto max-w-4xl text-center">
-            <p className="inline-flex items-center gap-2 rounded-full border border-orange-300/40 bg-white/70 px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-orange-800 dark:border-orange-200/15 dark:bg-white/[0.04] dark:text-orange-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
-              Life at Trustorcom
-            </p>
-            <h1 className="mt-5 text-5xl font-semibold leading-[0.98] tracking-[-0.065em] text-slate-950 dark:text-white sm:text-6xl lg:text-7xl">
-              People make
-              <span className="studio-gradient-text block">the studio.</span>
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg">
-              A welcoming place to create, play, learn, and build friendships that last beyond the work.
-            </p>
-          </header>
+          <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
+            <header className="max-w-xl">
+              <p className="inline-flex items-center gap-2 rounded-full border border-orange-300/40 bg-white/70 px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-orange-800 dark:border-orange-200/15 dark:bg-white/[0.04] dark:text-orange-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
+                Life at Trustorcom
+              </p>
+              <h1 className="mt-6 text-5xl font-semibold leading-[0.98] tracking-[-0.065em] text-slate-950 dark:text-white sm:text-6xl lg:text-7xl">
+                People make
+                <span className="studio-gradient-text block">the studio.</span>
+              </h1>
+              <p className="mt-6 max-w-lg text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg">
+                A welcoming place to create, play, learn, and build friendships that last beyond the work.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-2.5">
+                {["Create together", "Learn openly", "Play often"].map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </header>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:h-[420px] lg:grid-cols-[1.35fr_0.65fr]">
-            <figure className="group relative min-h-[280px] overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-100 shadow-sm dark:border-white/10 sm:min-h-[350px] lg:min-h-0">
-              <Image
-                src={images.landing01}
-                alt="Trustorcom team members together"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 67vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/5 to-transparent" />
-              <figcaption className="absolute bottom-6 left-6 max-w-sm text-left text-white sm:bottom-8 sm:left-8">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-200">Together</span>
-                <p className="mt-2 text-2xl font-semibold leading-tight sm:text-3xl">We celebrate the people behind the play</p>
-              </figcaption>
-            </figure>
-            <div className="grid grid-cols-2 gap-4 sm:grid-rows-[1fr_1fr] lg:grid-cols-1">
-              <figure className="group relative min-h-[180px] overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-100 dark:border-white/10 sm:min-h-0">
+            <div className="grid h-[430px] grid-cols-[1.25fr_0.75fr] grid-rows-[1fr_0.72fr] gap-3 sm:h-[520px] sm:gap-4">
+              <figure className="group relative col-span-1 row-span-2 overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-100 shadow-xl shadow-slate-900/5 dark:border-white/10">
+                <Image
+                  src={images.landing01}
+                  alt="Illustrated creator working at a laptop in a colorful studio"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 70vw, 42vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/5 to-transparent" />
+                <figcaption className="absolute bottom-5 left-5 right-5 text-left text-white sm:bottom-7 sm:left-7">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-200">Together</span>
+                  <p className="mt-2 max-w-sm text-xl font-semibold leading-tight sm:text-2xl">We celebrate the people behind the play</p>
+                </figcaption>
+              </figure>
+              <figure className="group relative overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-100 dark:border-white/10">
                 <Image
                   src={images.landing02}
                   alt="A colorful Trustorcom studio activity"
                   fill
-                  sizes="(max-width: 1024px) 50vw, 33vw"
+                  sizes="(max-width: 1024px) 30vw, 20vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 to-transparent" />
               </figure>
-              <div className="flex min-h-[180px] flex-col justify-between rounded-[1.75rem] border border-violet-200/70 bg-violet-50 p-6 dark:border-violet-300/10 dark:bg-violet-400/[0.07] sm:min-h-0 sm:p-7">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-200">Every week</span>
-                <p className="mt-auto text-xl font-semibold leading-snug text-slate-950 dark:text-white sm:text-2xl">
-                  Space to be curious, kind, and yourself.
+              <div className="flex flex-col justify-between rounded-[1.75rem] border border-violet-200/70 bg-violet-50 p-5 dark:border-violet-300/10 dark:bg-violet-400/[0.07] sm:p-7">
+                <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-200">Studio rhythm</span>
+                <p className="mt-auto text-lg font-semibold leading-snug text-slate-950 dark:text-white sm:text-2xl">
+                  Curiosity, kindness, and a little play.
                 </p>
               </div>
             </div>

@@ -1,11 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import {
+  BadgeCheck,
+  ChevronDown,
+  ChevronUp,
+  ClipboardCheck,
+  FileText,
+  MessagesSquare,
+} from "lucide-react";
 
 type Step = {
   number: string;
   label: string;
+  summary: string;
+  icon: typeof FileText;
   questions: {
     title: string;
     content: React.ReactNode;
@@ -16,19 +25,21 @@ const hiringSteps: Step[] = [
   {
     number: "1",
     label: "Apply",
+    summary: "Share the work and experience that make you a strong match.",
+    icon: FileText,
     questions: [
       {
         title: "Find your match & Focus on your resume",
         content: (
           <>
-            <p>This is the first piece of information we'll see about you, so highlight your achievements. Here's how to frame them:</p>
+            <p>This is the first piece of information we&apos;ll see about you, so highlight your achievements. Here&apos;s how to frame them:</p>
             <ul>
               <li>Keep your resume to one page and should be grammar error free: Your goal is to write clear, well-structured sentences that explain the depth of your experience.</li>
               <li>Writing a Summary Section With Purpose</li>
               <li>Clearly list relevant technology skills</li>
               <li>Keep your experience Results-oriented, Relevant, Cohesive. State not only what you did, but what you achieved by what you did, framing it in terms of numbers</li>
               <li>Add Projects section to your resume if you have major achievements that are related to the job.</li>
-              <li>If you've had a leadership role, tell us about it. How big was the team? What was the scope of your work?</li>
+              <li>If you&apos;ve had a leadership role, tell us about it. How big was the team? What was the scope of your work?</li>
             </ul>
           </>
         ),
@@ -37,9 +48,9 @@ const hiringSteps: Step[] = [
         title: "How we review applications (and what happens next)",
         content: (
           <>
-            <p>Our recruiters will screen your resume and find the match with the job you applied. If your profile is qualified, they'll schedule a call to learn more about your skills and experience. Bring your questions—this is your opportunity to learn more about the role and our chance to hear more about you.</p>
-            <p>If there's no current match available, they'll make a note to follow up with you about future opportunities.</p>
-            <p>Now you seem to be a potential candidate, let's move to your next step: Qualification Test!</p>
+            <p>Our recruiters will screen your resume and find the match with the job you applied. If your profile is qualified, they&apos;ll schedule a call to learn more about your skills and experience. Bring your questions—this is your opportunity to learn more about the role and our chance to hear more about you.</p>
+            <p>If there&apos;s no current match available, they&apos;ll make a note to follow up with you about future opportunities.</p>
+            <p>Now you seem to be a potential candidate, let&apos;s move to your next step: Qualification Test!</p>
           </>
         ),
       },
@@ -48,14 +59,16 @@ const hiringSteps: Step[] = [
   {
     number: "2",
     label: "Qualification Test",
+    summary: "Show how you think, build, and solve real problems.",
+    icon: ClipboardCheck,
     questions: [
       {
         title: "How it works",
         content: (
           <>
-            <p>When applying for any role at Trustorcom, you'll be asked to complete a screening test. It is designed to measure your technical or theoretical expertise in a particular field and we believe our testing system is able to verify different levels of candidates.</p>
+            <p>When applying for any role at Trustorcom, you&apos;ll be asked to complete a screening test. It is designed to measure your technical or theoretical expertise in a particular field and we believe our testing system is able to verify different levels of candidates.</p>
             <p>The length of the test depends on the role you applied for. It may last for about a couple of hours or a few days. We hope that you can spend time doing this test carefully as it is an open topic, helping you to show off your strengths and professional skills. In addition, the Test is not only your travel ticket to the Interview round but also an important part in your level assessment and offer.</p>
-            <p>After you submit your answer, our examiners will assess whether you'd be selected to advance in the process and our recruiters will inform you the result within a few days.</p>
+            <p>After you submit your answer, our examiners will assess whether you&apos;d be selected to advance in the process and our recruiters will inform you the result within a few days.</p>
           </>
         ),
       },
@@ -63,8 +76,8 @@ const hiringSteps: Step[] = [
         title: "Tips for you",
         content: (
           <ul>
-            <li><strong>Make better assumption:</strong> You should optimize for time, complexity and your strength. You may not complete the task if you're overthinking. Make it work first, do better and then perfect it.</li>
-            <li><strong>Follow professional standards:</strong> Be sure to demonstrate your understanding of handling edge-cases/corner cases. Don't just get the task done, but get it done right!</li>
+            <li><strong>Make better assumption:</strong> You should optimize for time, complexity and your strength. You may not complete the task if you&apos;re overthinking. Make it work first, do better and then perfect it.</li>
+            <li><strong>Follow professional standards:</strong> Be sure to demonstrate your understanding of handling edge-cases/corner cases. Don&apos;t just get the task done, but get it done right!</li>
             <li><strong>Write Document:</strong> Tell us how you will approach your problems, how you will measure your success and explain your choice of technology, ... Remember, keep it short and clear!</li>
           </ul>
         ),
@@ -74,6 +87,8 @@ const hiringSteps: Step[] = [
   {
     number: "3",
     label: "Interview",
+    summary: "Meet the team and explore the role in both directions.",
+    icon: MessagesSquare,
     questions: [
       {
         title: "How it works",
@@ -86,7 +101,7 @@ const hiringSteps: Step[] = [
               <li><strong>Communication/Teamwork/Adaptability:</strong> Be prepared to explain your ideas clearly and adapt your communication style depending on the situation, while still expressing yourself professionally.</li>
               <li><strong>Culture fit:</strong> Share how you adapt to changing needs, how you face conflict and feedback, and how you can participate directly in the work of the team while keeping your curiosity in technology.</li>
             </ul>
-            <p>Throughout the interview process, don't hesitate to ask your interviewers for clarification to make sure you fully understand their questions. Feel free to interview us, too. Ask questions—about the work, about the team, about the culture—that will help you decide whether the job is right for you.</p>
+            <p>Throughout the interview process, don&apos;t hesitate to ask your interviewers for clarification to make sure you fully understand their questions. Feel free to interview us, too. Ask questions—about the work, about the team, about the culture—that will help you decide whether the job is right for you.</p>
           </>
         ),
       },
@@ -107,6 +122,8 @@ const hiringSteps: Step[] = [
   {
     number: "4",
     label: "Decide",
+    summary: "We review every perspective and prepare your next step.",
+    icon: BadgeCheck,
     questions: [
       {
         title: "Committee and executive review",
@@ -119,7 +136,7 @@ const hiringSteps: Step[] = [
         content: (
           <>
             <p>After completing the entire hiring process at Trustorcom, you can expect our team to contact you about an offer within one week.</p>
-            <p>We strive to keep you updated, but don't hesitate to reach out to your recruiter if you have questions. We appreciate your engagement in our process and are very glad to have you on our team!</p>
+            <p>We strive to keep you updated, but don&apos;t hesitate to reach out to your recruiter if you have questions. We appreciate your engagement in our process and are very glad to have you on our team!</p>
           </>
         ),
       },
@@ -151,32 +168,37 @@ export default function HowWeHirePage() {
   const [openProcess, setOpenProcess] = useState<number>(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  const arrowPositions = ["8.5%", "32.5%", "57.5%", "82%"];
-
   return (
-    <main className="min-h-screen pt-20 text-[#78899b]">
-      <section className="px-5 pb-20 pt-16 sm:px-8 sm:pt-20 lg:px-12">
-        <div className="mx-auto flex max-w-[1140px] flex-col items-center">
-          <header className="text-center">
-            <h1 className="text-[3.25rem] font-bold leading-tight tracking-[-0.03em] text-[#3b5980] sm:text-[4.25rem] lg:text-[5.25rem]">
-              How we hire
+    <main className="min-h-screen overflow-hidden pt-20">
+      <section className="relative isolate px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-16 lg:px-12 lg:pt-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="studio-grid absolute inset-0 opacity-35" />
+          <div className="absolute -right-32 top-[-8rem] h-[30rem] w-[30rem] rounded-full bg-violet-400/10 blur-[110px] dark:bg-violet-600/10" />
+          <div className="absolute -bottom-32 -left-24 h-[26rem] w-[26rem] rounded-full bg-cyan-300/10 blur-[100px] dark:bg-cyan-500/[0.07]" />
+        </div>
+
+        <div className="mx-auto max-w-7xl">
+          <header className="mx-auto max-w-4xl text-center">
+            <p className="inline-flex items-center gap-2 rounded-full border border-violet-300/50 bg-white/70 px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-violet-800 dark:border-violet-200/15 dark:bg-white/[0.04] dark:text-violet-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
+              Join Trustorcom
+            </p>
+            <h1 className="mt-5 text-5xl font-semibold leading-[0.98] tracking-[-0.065em] text-slate-950 dark:text-white sm:text-6xl lg:text-7xl">
+              How we
+              <span className="studio-gradient-text block">hire.</span>
             </h1>
-            <h2 className="mt-2 text-base leading-6 text-[#78899b] sm:text-xl">
-              Becoming a Trustorcomer in four steps
-            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg">
+              A clear, thoughtful process designed to help us understand your craft—and help you understand us.
+            </p>
           </header>
 
-          <div aria-hidden="true" className="mt-12 mb-14 flex h-4 w-32 items-end">
-            <span className="mx-auto h-[5px] w-24 rounded-full bg-[#329bff]" />
-          </div>
-
-          <nav aria-label="Hiring process" className="flex w-full justify-center overflow-x-auto pb-2">
-            <ul className="flex min-w-max items-center">
-              {hiringSteps.map((step, index) => {
+          <nav aria-label="Hiring process" className="mt-10 sm:mt-14">
+            <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {hiringSteps.map((step) => {
                 const active = step.number === activeStep.number;
+                const Icon = step.icon;
                 return (
-                  <li key={step.number} className="flex items-center">
-                    {index > 0 && <span aria-hidden="true" className="mx-2 h-px w-5 bg-[#e0e0e0] sm:mx-4 sm:w-12 md:mx-6 md:w-20" />}
+                  <li key={step.number}>
                     <button
                       type="button"
                       aria-pressed={active}
@@ -184,44 +206,63 @@ export default function HowWeHirePage() {
                         setActiveStep(step);
                         setOpenProcess(0);
                       }}
-                      className="flex items-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-[#329bff] focus-visible:ring-offset-4"
+                      className={`group flex min-h-36 w-full flex-col items-start rounded-[1.5rem] border p-5 text-left outline-none transition duration-300 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-slate-950 ${
+                        active
+                          ? "border-violet-400/70 bg-violet-50 shadow-[0_18px_50px_rgba(124,58,237,.12)] dark:border-violet-300/30 dark:bg-violet-400/[0.09]"
+                          : "border-slate-200 bg-white/75 shadow-sm hover:-translate-y-1 hover:border-violet-300 hover:shadow-lg dark:border-white/[0.09] dark:bg-slate-900/55 dark:hover:border-violet-300/30"
+                      }`}
                     >
-                      <span className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium sm:h-12 sm:w-12 sm:text-lg ${active ? "bg-[#329bff] text-white" : "bg-[#78899b] text-white"}`}>
-                        {step.number}
+                      <span className="flex w-full items-center justify-between">
+                        <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${active ? "bg-violet-600 text-white" : "border border-slate-200 bg-slate-50 text-violet-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-violet-200"}`}>
+                          <Icon aria-hidden="true" className="h-5 w-5" />
+                        </span>
+                        <span className="font-mono text-xs font-semibold tracking-[0.16em] text-slate-400 dark:text-slate-500">0{step.number}</span>
                       </span>
-                      <span className={`ml-3 hidden text-lg font-semibold sm:block md:text-2xl ${active ? "text-[#329bff]" : "text-[#78899b]"}`}>
+                      <span className={`mt-5 text-lg font-semibold ${active ? "text-violet-800 dark:text-violet-200" : "text-slate-950 dark:text-white"}`}>
                         {step.label}
                       </span>
+                      <span className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">{step.summary}</span>
                     </button>
                   </li>
                 );
               })}
-            </ul>
+            </ol>
           </nav>
 
-          <div className="relative mt-6 w-full bg-[#f9fbfc] px-4 py-8 sm:px-12 sm:py-12">
-            <span
-              aria-hidden="true"
-              className="absolute -top-[15px] border-b-[15px] border-l-[15px] border-r-[15px] border-b-[#f9fbfc] border-l-transparent border-r-transparent transition-[left] duration-300"
-              style={{ left: arrowPositions[Number(activeStep.number) - 1] }}
-            />
-            <div>
+          <div className="mt-5 overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white/85 shadow-[0_24px_70px_rgba(15,23,42,.08)] dark:border-white/[0.09] dark:bg-slate-900/70 sm:mt-6">
+            <div className="border-b border-slate-200 px-5 py-5 dark:border-white/[0.08] sm:px-8 sm:py-6">
+              <div className="flex items-center gap-4">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-sm font-bold text-white dark:bg-white dark:text-slate-950">
+                  {activeStep.number}
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-200">Step {activeStep.number}</p>
+                  <h2 className="mt-1 text-xl font-semibold text-slate-950 dark:text-white sm:text-2xl">{activeStep.label}</h2>
+                </div>
+              </div>
+            </div>
+
+            <div className="divide-y divide-slate-200 px-5 dark:divide-white/[0.08] sm:px-8">
               {activeStep.questions.map((question, index) => {
                 const open = openProcess === index;
                 return (
-                  <div key={question.title} className="mb-10 last:mb-0">
+                  <div key={question.title}>
                     <button
                       type="button"
                       aria-expanded={open}
                       onClick={() => setOpenProcess(open ? -1 : index)}
-                      className="mx-auto flex w-full items-center justify-between gap-5 border-0 bg-transparent py-2 text-left outline-none sm:w-[550px]"
+                      className="flex w-full items-center justify-between gap-5 py-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 sm:py-7"
                     >
-                      <span className="text-base font-bold leading-6 text-[#3b5980] sm:text-lg">{question.title}</span>
-                      {open ? <ChevronUp className="h-5 w-5 shrink-0 text-[#78899b]" /> : <ChevronDown className="h-5 w-5 shrink-0 text-[#78899b]" />}
+                      <span className="text-base font-semibold text-slate-950 dark:text-white sm:text-lg">{question.title}</span>
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition ${open ? "border-violet-300 bg-violet-50 text-violet-700 dark:border-violet-300/30 dark:bg-violet-400/[0.08] dark:text-violet-200" : "border-slate-200 text-slate-500 dark:border-white/10 dark:text-slate-400"}`}>
+                        {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                      </span>
                     </button>
-                    <div className={`mx-auto overflow-hidden transition-[max-height] duration-500 sm:w-[550px] ${open ? "max-h-[2000px]" : "max-h-0"}`}>
-                      <div className="process-content pt-3 text-base leading-7 text-[#78899b] sm:text-lg">
-                        {question.content}
+                    <div className={`grid transition-[grid-template-rows] duration-500 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                      <div className="overflow-hidden">
+                        <div className="process-content pb-7 pr-0 text-base leading-7 text-slate-600 dark:text-slate-300 sm:max-w-3xl sm:text-[1.05rem]">
+                          {question.content}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -232,33 +273,40 @@ export default function HowWeHirePage() {
         </div>
       </section>
 
-      <section className="px-5 pb-16 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[1140px]">
-          <header className="flex flex-col items-center text-center">
-            <h2 className="text-[3.25rem] font-bold leading-tight tracking-[-0.03em] text-[#3b5980] sm:text-[4.25rem] lg:text-[5.25rem]">
-              FAQs
-            </h2>
-            <div aria-hidden="true" className="mt-12 mb-14 flex h-4 w-32 items-end">
-              <span className="mx-auto h-[5px] w-24 rounded-full bg-[#329bff]" />
+      <section className="border-t border-slate-200 px-5 py-16 dark:border-white/[0.07] sm:px-8 sm:py-20 lg:px-12">
+        <div className="mx-auto max-w-7xl">
+          <header className="grid gap-5 md:grid-cols-[0.7fr_1.3fr] md:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-violet-700 dark:text-violet-200">Common questions</p>
+              <h2 className="mt-3 text-4xl font-semibold tracking-[-0.045em] text-slate-950 dark:text-white sm:text-5xl">
+                Before you apply
+              </h2>
             </div>
+            <p className="max-w-xl text-base leading-8 text-slate-600 dark:text-slate-300 md:justify-self-end">
+              Everything you need to make your next move with confidence.
+            </p>
           </header>
 
-          <div className="mb-20 overflow-hidden rounded-lg border border-[#e0e0e0]">
+          <div className="mt-8 grid gap-3 lg:grid-cols-2">
             {faqs.map((faq, index) => {
               const open = openFaq === index;
               return (
-                <div key={faq.title}>
+                <div key={faq.title} className={`overflow-hidden rounded-[1.25rem] border transition ${open ? "border-violet-300 bg-violet-50/70 dark:border-violet-300/25 dark:bg-violet-400/[0.06]" : "border-slate-200 bg-white dark:border-white/[0.09] dark:bg-slate-900/55"}`}>
                   <button
                     type="button"
                     aria-expanded={open}
                     onClick={() => setOpenFaq(open ? null : index)}
-                    className="flex w-full items-center justify-between gap-5 border-b border-[#e0e0e0] bg-transparent px-4 py-5 text-left outline-none last:border-b-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#329bff] sm:px-8 sm:py-8"
+                    className="flex w-full items-center justify-between gap-5 px-5 py-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-500 sm:px-6 sm:py-6"
                   >
-                    <span className="text-base font-medium text-[#3b5980] sm:text-lg">{faq.title}</span>
-                    {open ? <ChevronUp className="h-5 w-5 shrink-0 text-[#78899b]" /> : <ChevronDown className="h-5 w-5 shrink-0 text-[#78899b]" />}
+                    <span className="font-semibold text-slate-950 dark:text-white">{faq.title}</span>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-slate-300">
+                      {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                    </span>
                   </button>
-                  <div className={`overflow-hidden bg-[#f9fbfc] transition-[max-height] duration-500 ${open ? "max-h-[720px]" : "max-h-0"}`}>
-                    <p className="px-4 py-4 text-base leading-7 text-[#78899b] sm:px-8 sm:text-lg">{faq.content}</p>
+                  <div className={`grid transition-[grid-template-rows] duration-500 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                    <div className="overflow-hidden">
+                      <p className="px-5 pb-5 text-base leading-7 text-slate-600 dark:text-slate-300 sm:px-6 sm:pb-6">{faq.content}</p>
+                    </div>
                   </div>
                 </div>
               );
