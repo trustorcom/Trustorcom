@@ -123,3 +123,16 @@
     @apply bg-background text-foreground;
   }
 }
+
+::selection {
+  color: #e2e8f0;
+  background: rgb(34 211 238 / 30%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(148 163 184 / 7%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 184 / 7%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 72%);
+}

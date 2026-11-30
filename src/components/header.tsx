@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navbars } from "~/constants/navbars";
 import { images } from "~/public/images";
 import { publicRouters } from "~/constants/routers";
@@ -12,7 +12,7 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+    setIsMenuOpen((open) => !open);
   };
 
   const closeMenu = () => {
@@ -24,52 +24,52 @@ export default function Header() {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="fixed top-0 z-50 w-full border-b border-white/20 bg-black/20 backdrop-blur-sm"
+      className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-white/10 bg-slate-950/75 px-4 shadow-2xl shadow-black/20 backdrop-blur-xl sm:px-6">
+        <div className="flex h-16 items-center justify-between">
           <motion.section
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.4 }}
             className="flex items-center"
           >
-            <Link href={publicRouters.home} className="flex items-center ">
-              <Image className="text-xl h-14 w-auto  font-bold text-white" loading="lazy" src={images.logo} alt="Cardano2vn" />
-
-              <p className="text-2xl font-bold">Trustor Studio</p>
+            <Link href={publicRouters.home} className="flex items-center gap-3">
+              <Image className="h-10 w-auto" src={images.logo} alt="Cardano2vn" />
+              <p className="text-lg font-semibold tracking-tight text-white sm:text-xl">Trustor Studio</p>
             </Link>
           </motion.section>
 
-          <section className="hidden items-center space-x-8 md:flex">
+          <section className="hidden items-center gap-1 md:flex">
             {navbars.map((navbar) => (
-              <Link href={navbar.href} key={navbar.id} className="font-medium text-gray-300 transition-colors duration-200 hover:text-white">
+              <Link
+                href={navbar.href}
+                key={navbar.id}
+                className="rounded-full px-4 py-2 text-sm font-medium text-slate-300 transition-colors duration-200 hover:bg-white/10 hover:text-white"
+              >
                 {navbar.title}
               </Link>
             ))}
             <Link
               target="_blank"
-              href="lms.cardano2vn.io"
-              className="inline-flex items-center gap-2 rounded-sm border border-white/30 bg-gray-800/50 px-4 py-2 text-sm font-medium text-white shadow-lg transition-all duration-200 hover:border-white/50 hover:bg-gray-700/50"
+              rel="noopener noreferrer"
+              href="https://lms.cardano2vn.io"
+              className="ml-2 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-100"
             >
               <span>LMS App</span>
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                ></path>
-              </svg>
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </section>
 
           <section className="md:hidden">
             <button
               onClick={toggleMenu}
-              className="flex items-center justify-center w-10 h-10 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-all duration-200"
+              type="button"
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMenuOpen}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition-colors hover:bg-white/10"
             >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </section>
         </div>
@@ -80,17 +80,17 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden border-t border-white/10 bg-black/95 backdrop-blur-sm"
+            className="border-t border-white/10 pb-4 md:hidden"
           >
-            <div className="px-6 py-4 space-y-4">
-              <div className="space-y-3">
+            <div className="space-y-3 pt-3">
+              <div className="space-y-1">
                 {navbars.map(function (navbar) {
                   return (
                     <Link
                       href={navbar.href}
                       key={navbar.id}
                       onClick={closeMenu}
-                      className="block font-medium text-gray-300 transition-colors duration-200 hover:text-white py-2"
+                      className="block rounded-xl px-4 py-3 font-medium text-slate-300 transition-colors duration-200 hover:bg-white/10 hover:text-white"
                     >
                       {navbar.title}
                     </Link>
@@ -98,22 +98,16 @@ export default function Header() {
                 })}
               </div>
 
-              <div className="pt-2 border-t border-white/10">
+              <div className="border-t border-white/10 pt-3">
                 <Link
                   target="_blank"
-                  href="lms.cardano2vn.io"
+                  rel="noopener noreferrer"
+                  href="https://lms.cardano2vn.io"
                   onClick={closeMenu}
-                  className="inline-flex items-center gap-2 rounded-sm border border-white/30 bg-gray-800/50 px-4 py-2 text-sm font-medium text-white shadow-lg transition-all duration-200 hover:border-white/50 hover:bg-gray-700/50"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-100"
                 >
                   <span>LMS App</span>
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                    ></path>
-                  </svg>
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                 </Link>
               </div>
             </div>

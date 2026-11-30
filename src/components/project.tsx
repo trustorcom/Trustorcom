@@ -22,14 +22,10 @@ export default function Project({
         <div className="relative aspect-video overflow-hidden">
           <Image
             alt={title}
-            loading="lazy"
-            width="800"
-            height="400"
-            decoding="async"
-            data-nimg="1"
+            width={800}
+            height={400}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            style={{ color: "transparent" }}
-            src={"/images/landings/01.png"}
+            src={image}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-transparent to-transparent"></div>
         </div>
@@ -53,7 +49,7 @@ export default function Project({
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
               </svg>
             </div>
           </div>

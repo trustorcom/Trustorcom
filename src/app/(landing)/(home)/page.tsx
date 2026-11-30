@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { publicRouters } from "~/constants/routers";
 import { images } from "~/public/images";
 import { motion } from "framer-motion";
 import Action from "~/components/action";
@@ -11,131 +10,107 @@ import { protocols } from "~/databases/protocols";
 import Protocol from "~/components/protocol";
 import { builds } from "~/databases/builds";
 import Build from "~/components/build";
+import { ArrowDown, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 
 export default function LandingPage() {
   return (
     <main>
       {/* Landing */}
-      <section id="Landing" className="relative flex min-h-screen items-center overflow-hidden">
-        <div className="absolute -left-40 top-1/2 -translate-y-1/2 transform opacity-5">
-          <Image loading="lazy" className="h-[50vh] w-auto" style={{ color: "transparent" }} decoding="async" src={images.logo} alt="cardano2vn" />
+      <section id="Landing" className="relative flex min-h-[92svh] items-center overflow-hidden pt-24">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-40 top-16 h-[32rem] w-[32rem] rounded-full bg-blue-600/15 blur-[120px]" />
+          <div className="absolute -right-32 bottom-0 h-[28rem] w-[28rem] rounded-full bg-cyan-400/10 blur-[120px]" />
+          <div className="hero-grid absolute inset-0 opacity-30" />
         </div>
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+        <div className="relative mx-auto w-full max-w-7xl px-6 py-16 lg:px-8">
           <motion.div
             className="relative"
-            variants={{
-              hidden: {},
-              show: {
-                transition: {
-                  staggerChildren: 0.15,
-                },
-              },
-            }}
-            initial="hidden"
-            animate="show"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
           >
-            <div className="grid items-center gap-8 lg:grid-cols-2">
-              <section className="relative">
-                <h1 className="mb-10 text-5xl font-bold lg:text-8xl">
-                  <span className="block tracking-tight">Trustor</span>
-                  <span className="block bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent drop-shadow-lg tracking-tight">
-                    Built for Trust
+            <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+              <section className="relative z-10">
+                <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.07] px-4 py-2 text-sm font-medium text-cyan-100">
+                  <Sparkles aria-hidden="true" className="h-4 w-4 text-cyan-300" />
+                  <span>Trust infrastructure for Web3</span>
+                </div>
+                <h1 className="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-0.045em] text-white sm:text-6xl lg:text-7xl">
+                  Built for trust.
+                  <span className="mt-2 block bg-gradient-to-r from-cyan-200 via-blue-300 to-violet-300 bg-clip-text text-transparent">
+                    Designed to connect.
                   </span>
-                  <span className="mt-4 block text-2xl font-normal text-gray-300 lg:text-4xl">Powering Decentralized Collaboration</span>
                 </h1>
+                <p className="mt-7 max-w-xl text-lg leading-8 text-slate-300 sm:text-xl">
+                  Secure identity, access control, and verifiable credentials for teams building a more open, decentralized future.
+                </p>
+                <p className="mt-4 max-w-xl text-base leading-7 text-slate-400">
+                  We connect local contributors to global impact through transparent, autonomous systems.
+                </p>
 
-                <div className="relative mb-12 border-l-2 border-white/20 pl-6">
-                  <p className="mb-6 text-xl leading-relaxed text-gray-300">
-                    Trustor Studio provides secure infrastructure for{" "}
-                    <strong className="text-white">decentralized identity, access control, and credential verification</strong> — enabling seamless
-                    onboarding, governance, and treasury flows for Web3 teams.
-                  </p>
-                  <p className="text-lg text-gray-400">
-                    We connect local contributors to global impact — with systems built on transparency, autonomy, and trust.
-                  </p>
+                <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                  <Link
+                    href="https://lms.cardano2vn.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-slate-950 shadow-lg shadow-white/10 transition-all hover:-translate-y-0.5 hover:bg-cyan-100"
+                  >
+                    Get started <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+                  <Link
+                    href="https://docs.andamio.io/docs/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+                  >
+                    Explore documentation <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  </Link>
                 </div>
 
-                <div className="flex flex-col gap-6 sm:flex-row">
-                  <Link
-                    href={publicRouters.home}
-                    className="inline-flex items-center justify-center px-8 py-4 text-xl font-semibold text-blue-900 bg-white rounded-sm shadow-xl transition-colors hover:bg-gray-100 hover:text-success"
-                  >
-                    Get Started Trustor Studio
-                  </Link>
-                  <Link
-                    href={publicRouters.home}
-                    className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-primary border-white/50 rounded-sm shadow-lg transition-colors hover:bg-white/10"
-                  >
-                    Read Documentation
-                  </Link>
+                <div className="mt-10 flex items-center gap-3 text-sm text-slate-400">
+                  <span className="flex -space-x-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-cyan-300 ring-4 ring-slate-950" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-blue-400 ring-4 ring-slate-950" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-violet-400 ring-4 ring-slate-950" />
+                  </span>
+                  Built on Cardano for transparent collaboration
                 </div>
               </section>
 
-              <section className="relative hidden lg:block">
-                <div className="relative">
-                  <div className="relative h-[55vh] w-full">
-                    <div className="absolute left-12 top-0 z-10 h-48 w-56 -rotate-2 transform overflow-hidden border-8 border-white shadow-2xl">
-                      <div
-                        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                        style={{ backgroundImage: 'url("/images/landings/01.png")' }}
-                      ></div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-blue-900/80 via-blue-800/40 to-transparent"></div>
-                      <div className="relative flex h-full flex-col justify-end p-4">
-                        <div className="mb-3 h-8 w-full bg-gradient-to-r from-blue-500/20 to-transparent"></div>
-                        <div className="space-y-1">
-                          <div className="h-1.5 w-2/3 bg-white/20"></div>
-                          <div className="h-1.5 w-1/2 bg-white/10"></div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="absolute right-8 top-8 z-20 h-64 w-64 rotate-1 transform overflow-hidden border-8 border-white shadow-2xl">
-                      <div
-                        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                        style={{ backgroundImage: 'url("/images/landings/02.png")' }}
-                      ></div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-cyan-900/80 via-cyan-800/40 to-transparent"></div>
-                      <div className="relative flex h-full flex-col justify-end p-4">
-                        <div className="mb-3 h-12 w-full bg-gradient-to-r from-cyan-500/20 to-transparent"></div>
-                        <div className="space-y-2">
-                          <div className="h-1.5 w-2/3 bg-white/20"></div>
-                          <div className="h-1.5 w-3/4 bg-white/10"></div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="absolute bottom-24 left-4 z-30 h-60 w-72 -rotate-1 transform overflow-hidden border-8 border-white shadow-2xl">
-                      <div
-                        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                        style={{ backgroundImage: 'url("/images/landings/03.png")' }}
-                      ></div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-purple-900/80 via-purple-800/40 to-transparent"></div>
-                      <div className="relative flex h-full flex-col justify-end p-4">
-                        <div className="mb-3 h-12 w-full bg-gradient-to-r from-purple-500/20 to-transparent"></div>
-                        <div className="space-y-2">
-                          <div className="h-1.5 w-1/2 bg-white/20"></div>
-                          <div className="h-1.5 w-2/3 bg-white/10"></div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="absolute bottom-12 right-12 z-40 h-52 w-52 rotate-3 transform overflow-hidden border-8 border-white shadow-2xl">
-                      <div
-                        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                        style={{ backgroundImage: 'url("/images/landings/04.png")' }}
-                      ></div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-green-900/80 via-green-800/40 to-transparent"></div>
-                      <div className="relative flex h-full flex-col justify-end p-4">
-                        <div className="mb-3 h-10 w-full bg-gradient-to-r from-green-500/20 to-transparent"></div>
-                        <div className="space-y-1">
-                          <div className="h-1.5 w-3/5 bg-white/20"></div>
-                          <div className="h-1.5 w-4/5 bg-white/10"></div>
-                        </div>
-                      </div>
-                    </div>
+              <section aria-label="Trustor Studio projects" className="relative mx-auto hidden h-[500px] w-full max-w-[560px] lg:block">
+                <div aria-hidden="true" className="absolute inset-12 rounded-full bg-blue-500/20 blur-[90px]" />
+                <div className="absolute left-4 top-12 h-64 w-64 -rotate-6 overflow-hidden rounded-3xl border border-white/15 bg-slate-900 shadow-2xl shadow-black/40">
+                  <Image src="/images/landings/01.png" alt="" fill sizes="256px" className="object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                </div>
+                <div className="absolute right-3 top-4 h-72 w-72 rotate-3 overflow-hidden rounded-3xl border border-white/15 bg-slate-900 shadow-2xl shadow-black/40">
+                  <Image src="/images/landings/02.png" alt="" fill sizes="288px" className="object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
+                </div>
+                <div className="absolute bottom-6 left-12 z-10 h-64 w-72 rotate-2 overflow-hidden rounded-3xl border border-white/15 bg-slate-900 shadow-2xl shadow-black/50">
+                  <Image src="/images/landings/03.png" alt="" fill sizes="288px" className="object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                </div>
+                <div className="absolute bottom-12 right-2 z-20 flex items-center gap-3 rounded-2xl border border-white/15 bg-slate-900/80 px-4 py-3 shadow-xl backdrop-blur-xl">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-200">
+                    <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-white">Trust, verified</div>
+                    <div className="text-xs text-slate-400">Credentials built for the open web</div>
                   </div>
                 </div>
               </section>
             </div>
           </motion.div>
         </div>
+        <Link
+          href="#trust"
+          aria-label="Scroll to discover the pillars of trust"
+          className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-slate-500 transition-colors hover:text-white lg:flex"
+        >
+          Discover <ArrowDown aria-hidden="true" className="h-4 w-4" />
+        </Link>
         <Action title="Next" href="#trust" />
       </section>
       {/* Trust */}
@@ -182,9 +157,9 @@ export default function LandingPage() {
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
                                 className="lucide lucide-users h-8 w-8"
                               >
                                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
@@ -223,9 +198,9 @@ export default function LandingPage() {
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
                                 className="lucide lucide-check-circle h-8 w-8"
                               >
                                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -339,15 +314,17 @@ export default function LandingPage() {
                 Join projects and contributors building the future of decentralized collaboration.
               </p>
               <div className="mb-10 flex flex-col gap-6 sm:flex-row">
-                <Link href="https://app.andamio.io/course/86affc4de251b0fb7636c376383bcebf6ca7ca426528f9b7a5adc298">
-                  <button className="inline-flex items-center justify-center whitespace-nowrap rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:text-success text-xl bg-white px-8 py-4 font-semibold text-blue-900 shadow-xl hover:bg-gray-100">
-                    Start with Cardano2VN
-                  </button>
+                <Link
+                  href="https://app.andamio.io/course/86affc4de251b0fb7636c376383bcebf6ca7ca426528f9b7a5adc298"
+                  className="inline-flex items-center justify-center whitespace-nowrap rounded-sm bg-white px-8 py-4 text-xl font-semibold text-blue-900 shadow-xl transition-colors hover:bg-gray-100"
+                >
+                  Start with Cardano2VN
                 </Link>
-                <Link href="https://docs.andamio.io/docs/">
-                  <button className="inline-flex items-center justify-center whitespace-nowrap rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-xl border-white/70 px-8 py-4 font-semibold text-white shadow-lg hover:bg-white/20 hover:text-white">
-                    View Documentation
-                  </button>
+                <Link
+                  href="https://docs.andamio.io/docs/"
+                  className="inline-flex items-center justify-center whitespace-nowrap rounded-sm border border-white/70 bg-primary px-8 py-4 text-xl font-semibold text-white shadow-lg transition-colors hover:bg-white/20"
+                >
+                  View Documentation
                 </Link>
               </div>
               <div className="grid gap-6 text-blue-200 sm:grid-cols-2">
