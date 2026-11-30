@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Moon, Sun } from "lucide-react";
@@ -24,6 +25,15 @@ function getServerThemeSnapshot() {
 
 export default function Footer() {
   const isDarkTheme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
+  const prefersReducedMotion = useReducedMotion();
+  const reveal = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 24 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.2 },
+        transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+      };
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("trustor-theme");
@@ -42,9 +52,17 @@ export default function Footer() {
   const ThemeIcon = isDarkTheme ? Sun : Moon;
 
   return (
-    <footer className="border-t border-slate-200 bg-white/75 text-slate-900 transition-colors dark:border-white/[0.08] dark:bg-slate-950/75 dark:text-white">
+    <motion.footer
+      {...reveal}
+      className="border-t border-slate-200 bg-white/75 text-slate-900 transition-colors dark:border-white/[0.08] dark:bg-slate-950/75 dark:text-white"
+    >
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:px-8 md:grid-cols-[1.7fr_0.8fr_1fr] lg:px-12 lg:py-16">
-        <div>
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5, delay: 0.05 }}
+        >
           <Link href="/" aria-label="Trustorcom home" className="inline-flex items-center gap-3">
             <Image className="h-10 w-10" src={images.logo} alt="" />
             <div>
@@ -57,9 +75,14 @@ export default function Footer() {
           <p className="mt-5 max-w-sm text-sm leading-7 text-slate-600 dark:text-slate-400">
             Imaginative, accessible games made for curiosity, connection, and lasting moments of play.
           </p>
-        </div>
+        </motion.div>
 
-        <div>
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5, delay: 0.12 }}
+        >
           <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-900 dark:text-slate-200">Explore</h2>
           <nav aria-label="Footer navigation" className="mt-5 flex flex-col items-start gap-3.5 text-sm text-slate-600 dark:text-slate-400">
             {navbars.map((item) => (
@@ -72,9 +95,14 @@ export default function Footer() {
               </Link>
             ))}
           </nav>
-        </div>
+        </motion.div>
 
-        <div>
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5, delay: 0.19 }}
+        >
           <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-900 dark:text-slate-200">Studio</h2>
           <div className="mt-5 space-y-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
             <p>Bãi Cháy, Hạ Long, Việt Nam</p>
@@ -86,12 +114,18 @@ export default function Footer() {
               <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           </div>
-        </div>
+        </motion.div>
       </div>
       <div className="border-t border-slate-200 dark:border-white/[0.06]">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-5 text-xs text-slate-500 dark:text-slate-500 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
           <p>© {new Date().getFullYear()} Trustorcom. All rights reserved.</p>
-          <div className="flex items-center justify-between gap-4 md:justify-end">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.2 }}
+            className="flex items-center justify-between gap-4 md:justify-end"
+          >
             <p>Play. Imagine. Belong.</p>
             <button
               type="button"
@@ -103,9 +137,9 @@ export default function Footer() {
             >
               <ThemeIcon aria-hidden="true" className="h-4 w-4" />
             </button>
-          </div>
+          </motion.div>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }
