@@ -129,10 +129,186 @@
   background: rgb(34 211 238 / 30%);
 }
 
-.hero-grid {
+.studio-grid {
   background-image:
-    linear-gradient(rgb(148 163 184 / 7%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(148 163 184 / 7%) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at center, black 0%, transparent 72%);
+    linear-gradient(rgb(148 163 184 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 184 / 5%) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+}
+
+.studio-gradient-text {
+  background: linear-gradient(100deg, #fed7aa 2%, #f9a8d4 45%, #a5b4fc 76%, #a5f3fc 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.studio-art {
+  isolation: isolate;
+}
+
+.studio-art::before,
+.studio-art::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 9999px;
+  content: "";
+}
+
+.studio-art::before {
+  inset: 18%;
+  background: radial-gradient(circle, rgb(124 58 237 / 25%), rgb(14 165 233 / 9%) 48%, transparent 72%);
+  filter: blur(28px);
+}
+
+.studio-art::after {
+  inset: 9%;
+  border: 1px solid rgb(255 255 255 / 8%);
+  background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / 5%), transparent 58%);
+}
+
+.studio-art__orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-28deg);
+}
+
+.studio-art__orbit--outer {
+  width: 90%;
+  height: 45%;
+}
+
+.studio-art__orbit--inner {
+  width: 70%;
+  height: 85%;
+  transform: translate(-50%, -50%) rotate(54deg);
+}
+
+.studio-art__planet {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 50%;
+  box-shadow: 0 0 28px currentColor;
+  animation: studio-float 7s ease-in-out infinite;
+}
+
+.studio-art__planet--one {
+  top: 18%;
+  right: 21%;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: #fdba74;
+  background: linear-gradient(135deg, #fdba74, #f97316);
+}
+
+.studio-art__planet--two {
+  bottom: 20%;
+  left: 17%;
+  width: 0.8rem;
+  height: 0.8rem;
+  color: #c4b5fd;
+  background: linear-gradient(135deg, #c4b5fd, #8b5cf6);
+  animation-delay: -2s;
+}
+
+.studio-art__planet--three {
+  right: 13%;
+  bottom: 37%;
+  width: 0.6rem;
+  height: 0.6rem;
+  color: #67e8f9;
+  background: linear-gradient(135deg, #a5f3fc, #06b6d4);
+  animation-delay: -4s;
+}
+
+.studio-art__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 43%;
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 42% 58% 55% 45% / 48% 43% 57% 52%;
+  background: linear-gradient(145deg, rgb(30 41 59 / 92%), rgb(9 12 27 / 94%));
+  box-shadow:
+    0 30px 100px rgb(0 0 0 / 45%),
+    inset 0 1px rgb(255 255 255 / 10%),
+    0 0 70px rgb(99 102 241 / 13%);
+  transform: translate(-50%, -50%);
+  animation: studio-morph 12s ease-in-out infinite;
+}
+
+.studio-art__logo {
+  position: relative;
+  width: 34%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 18px rgb(34 211 238 / 25%));
+}
+
+.studio-art__label {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 9999px;
+  background: rgb(9 12 27 / 78%);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 12px 35px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(14px);
+}
+
+.studio-art__label--top {
+  top: 22%;
+  left: 3%;
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.studio-art__label--bottom {
+  right: 3%;
+  bottom: 22%;
+}
+
+.studio-banner {
+  background: linear-gradient(125deg, rgb(15 23 42 / 95%), rgb(20 23 48 / 93%) 55%, rgb(10 25 37 / 95%));
+  box-shadow: 0 30px 100px rgb(0 0 0 / 20%);
+}
+
+@keyframes studio-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes studio-morph {
+  0%,
+  100% {
+    border-radius: 42% 58% 55% 45% / 48% 43% 57% 52%;
+  }
+  50% {
+    border-radius: 56% 44% 42% 58% / 55% 58% 42% 45%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-art__planet,
+  .studio-art__core {
+    animation: none;
+  }
 }

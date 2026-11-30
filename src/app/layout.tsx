@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Trustor Studio",
-  description: "Trust infrastructure for decentralized identity, access control, and verifiable credentials.",
+  title: "Trustorcom — Games that bring us together",
+  description: "Trustorcom is a game company creating imaginative, accessible, community-focused digital experiences.",
 };
 
 export default function RootLayout({

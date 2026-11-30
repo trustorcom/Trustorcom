@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**A modern Web3-facing platform by Trustor Studio, shaped by a game-oriented origin and built for transparent digital collaboration.**
+**The official web presence for Trustorcom - a game company creating imaginative, accessible, and community-focused digital experiences.**
 
 [![Next.js](https://img.shields.io/badge/Next.js-15.4-black?logo=nextdotjs)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.1-149ECA?logo=react&logoColor=white)](https://react.dev/)
@@ -14,97 +14,137 @@
 
 ## Table of contents
 
-- [Overview](#overview)
-- [Project status](#project-status)
-- [Key features](#key-features)
+- [About Trustorcom](#about-trustorcom)
+- [Who this website represents](#who-this-website-represents)
+- [Our game-first vision](#our-game-first-vision)
+- [What you will find here](#what-you-will-find-here)
+- [Repository purpose](#repository-purpose)
 - [Technology stack](#technology-stack)
+- [Website features](#website-features)
 - [Getting started](#getting-started)
 - [Available scripts](#available-scripts)
-- [Application structure](#application-structure)
+- [Project structure](#project-structure)
 - [Routes](#routes)
-- [Content and configuration](#content-and-configuration)
+- [Content management](#content-management)
 - [Development workflow](#development-workflow)
+- [Testing and quality assurance](#testing-and-quality-assurance)
 - [Continuous integration](#continuous-integration)
 - [Deployment](#deployment)
+- [Game development roadmap](#game-development-roadmap)
 - [AI-assisted development](#ai-assisted-development)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
+- [Security](#security)
+- [Community](#community)
 - [License](#license)
 
-## Overview
+## About Trustorcom
 
-**Trustorcom** is the official web application for **Trustor Studio**, a platform focused on trust infrastructure for decentralized identity, access control, and verifiable credentials.
+**Trustorcom** is a game company focused on building meaningful, engaging, and memorable interactive entertainment experiences.
 
-The project began with a game-oriented vision. That origin continues to influence its emphasis on participation, progression, community, and accessible digital experiences, while the current implementation presents a broader Web3 and decentralized-work identity. The website introduces Trustor Studio's purpose, ecosystem, projects, learning initiatives, and the principles behind trust in distributed communities.
+Trustorcom brings play, technology, storytelling, and community together. The company approach places players at the center of the experience: games should be easy to discover, enjoyable to play, rewarding to master, and capable of creating lasting connections among players.
 
-Built with the Next.js App Router, Trustorcom combines a server-first architecture with focused client-side interactions for navigation and motion. The result is a responsive, visually distinctive platform that is designed to grow from an informational experience into a more complete product ecosystem.
+This repository contains the public-facing website that represents the Trustorcom brand. The website is a Next.js application responsible for company information, product discovery, news, projects, learning resources, and future communication between the studio and its community.
 
-At present, the application is primarily a public-facing Next.js website. It does not include a database, authentication service, or application backend unless those capabilities are added as part of a future phase.
+Although the current website implementation presents a Web3 and Cardano-oriented trust ecosystem, it is an evolving brand and product surface. The repository should be maintained as the foundation for Trustorcom's broader game-company identity and may be expanded with game titles, trailers, screenshots, release information, development news, careers, and community channels.
 
-## Project status
+> **Brand note:** Trustorcom is the company; **Trustor Studio** is the current name presented within the website's interface. Game titles, engines, target platforms, release dates, and product details should be added to this document only after they are confirmed publicly.
 
-Trustorcom is currently in an active presentation and development phase.
+## Who this website represents
 
-The existing site includes:
+The website represents several audiences at the same time:
 
-- A polished landing experience
-- Trust, participation, and proof concepts
-- Information about decentralized protocols and Cardano
-- An about page describing the organization's vision
-- A projects and editorial-style content page
-- Responsive desktop and mobile navigation
-- Shared layout, header, footer, and reusable UI components
+- **Players** looking for new games and company updates
+- **Existing players** seeking support, news, and community resources
+- **Game creators** interested in studio work and publishing opportunities
+- **Developers and designers** exploring technical or creative collaboration
+- **Partners** evaluating sponsorship, publishing, marketing, or technology relationships
+- **Journalists and creators** looking for reliable company and project information
+- **Potential employees** learning about the studio, culture, and open opportunities
 
-Some navigation items may represent planned areas of the product or lead to routes that are not fully implemented. These features should be treated as an evolving roadmap rather than completed functionality.
+A professional company website should make each audience's next step obvious. It should present Trustorcom's mission and identity clearly, provide accurate information about games, and link to official channels without forcing visitors to search through unclear or outdated content.
 
-## Key features
+## Our game-first vision
 
-### Trust-oriented storytelling
+Trustorcom designs games around player experience rather than technology alone.
 
-The interface explains trust as a layered concept built around:
+### Play is the foundation
 
-- **Trust:** establishing confidence in the relationship
-- **Participation:** onboarding people and enabling role-based contribution
-- **Proof:** making abilities and credentials portable and verifiable
+Every successful game begins with a clear and satisfying core activity. Trustorcom's game-first approach prioritizes:
 
-### Modern landing experience
+- Responsive and understandable controls
+- Rewarding gameplay loops
+- Fair progression
+- Clear feedback and readable player outcomes
+- Appropriate challenge across different skill levels
+- Strong performance and stable behavior
+- Respect for the player's time
 
-The home page uses:
+### Technology enables creativity
 
-- Responsive App Router layouts
-- Framer Motion entrance animations
-- Next.js optimized images
-- Tailwind CSS utility classes
-- Lucide iconography
-- A dark, gradient-rich visual system
+Technology is most valuable when it serves the experience. Trustorcom can use game engines, web technologies, blockchain capabilities, backend services, multiplayer infrastructure, analytics, and creative tools where they provide a real benefit. Technology choices should always be based on the needs of the player experience and the development team.
 
-### Decentralized ecosystem information
+### Community is part of the game
 
-The site highlights:
+A modern game does not end at the release screen. Long-term quality depends on listening to players, maintaining clear communication, testing ideas, fixing issues, and building a respectful community.
 
-- Cardano-based infrastructure
-- Trust protocols for distributed work
-- Contributor credentials
-- Learning and development opportunities
-- Project and ecosystem updates
+Potential community pillars include:
 
-### Responsive navigation
+- Player feedback and feature requests
+- Responsible release notes
+- Clear updates and public roadmaps
+- Transparent communication during outages or incidents
+- Accessible support channels
+- Safe moderation practices
+- Recognition of community creators and contributors
 
-The header provides both:
+### Trust is a design principle
 
-- A compact navigation bar for desktop screens
-- A mobile menu with accessible open, close, and expanded states
+The name Trustorcom reflects the importance of trust. Players should be able to understand how a game works, how their information is handled, and how in-game systems operate. Trust also applies to:
 
-### Reusable presentation components
+- Fair monetization
+- Clear privacy controls
+- Secure account and payment flows
+- Honest product announcements
+- Responsible use of player data
+- Consistent updates and support
+- Predictable community rules
 
-Shared components keep the interface consistent across pages. Examples include:
+## What you will find here
 
-- Page titles
-- Calls to action
-- Timeline elements
-- Protocol and project cards
-- About-section cards
-- Global header and footer
+The public website is designed to communicate the Trustorcom identity and provide information that can grow alongside the company's game portfolio.
+
+Planned or evolving content areas include:
+
+- **Company overview:** What Trustorcom is building and why
+- **Game portfolio:** Upcoming, released, and in-development titles
+- **Project details:** Genre, features, screenshots, trailers, and release status
+- **Studio updates:** Development journals and production news
+- **Community:** Official channels, events, announcements, and player resources
+- **Careers:** Opportunities for designers, artists, engineers, producers, and support staff
+- **Press and media:** Logos, screenshots, facts, and contact information
+- **Support:** Help resources and links to official assistance
+- **About:** Mission, values, and the people behind the studio
+
+The current repository includes public pages for the landing experience, company information, and project or editorial content. Game-specific information should replace generic sample content before public release.
+
+## Repository purpose
+
+This repository contains the Trustorcom public website. It is a presentation and communication platform rather than a complete game client.
+
+The website does not currently expose a confirmed game engine, game source code, account system, database, or backend service. Game binaries, proprietary design documents, source assets, credentials, and private production infrastructure should remain outside this repository unless the company intentionally decides to publish them.
+
+The repository currently provides:
+
+- A Next.js App Router application
+- Shared layout and navigation
+- A responsive landing page
+- Company and mission content
+- Project and editorial presentation
+- Static image assets
+- TypeScript-based component code
+- Tailwind CSS styling
+- Automated lint, type-check, and build workflows
 
 ## Technology stack
 
@@ -121,6 +161,45 @@ Shared components keep the interface consistent across pages. Examples include:
 | Validation | ESLint and TypeScript |
 | CI | GitHub Actions |
 
+The exact technology used in Trustorcom's future game products should be documented separately. This website stack does not imply that every game will use Next.js, React, or TypeScript.
+
+## Website features
+
+### Responsive company presentation
+
+The interface adapts for desktop and mobile devices, with a fixed desktop navigation bar and a compact mobile menu.
+
+### Modern landing experience
+
+The home page uses:
+
+- App Router layouts
+- Framer Motion transitions
+- Optimized Next.js images
+- Tailwind CSS utilities
+- Lucide icons
+- Gradient-rich visual elements
+
+### Reusable interface components
+
+The project includes shared components for:
+
+- Page titles
+- Calls to action
+- Project cards
+- Timeline content
+- Protocol and ecosystem sections
+- About information
+- Header and footer content
+
+### Structured public content
+
+Static content is organized outside page components. This keeps navigation and editorial collections easier to review and update while the repository remains a small, frontend-only project.
+
+### Accessible interaction
+
+The implementation uses semantic page structure, keyboard-accessible controls, labels, alternative text, and responsive navigation patterns. Accessibility should continue to be evaluated as new pages and interactive game information are added.
+
 ## Getting started
 
 ### Prerequisites
@@ -128,10 +207,10 @@ Shared components keep the interface consistent across pages. Examples include:
 Install the following tools:
 
 - **Node.js 20 or newer**
-- **npm**, included with a standard Node.js installation
+- **npm**
 - **Git**
 
-Using Node.js 20 is recommended because it matches the version configured in the repository's CI workflow.
+Node.js 20 is recommended because it matches the version used in the repository's GitHub Actions workflow.
 
 ### Clone the repository
 
@@ -140,7 +219,7 @@ git clone https://github.com/trustorcom/Trustorcom.git
 cd Trustorcom
 ```
 
-If you already have the repository locally, open a terminal at the project root before continuing.
+Repository contributors who already have a local copy should work from the project root.
 
 ### Install dependencies
 
@@ -150,7 +229,7 @@ Use the lockfile for a reproducible installation:
 npm ci
 ```
 
-The project includes a `package-lock.json`, so `npm ci` is preferred for clean or CI installations. `npm install` may be used when intentionally changing dependencies.
+Use `npm install` only when intentionally updating dependencies or modifying `package.json`.
 
 ### Start the development server
 
@@ -158,29 +237,29 @@ The project includes a `package-lock.json`, so `npm ci` is preferred for clean o
 npm run dev
 ```
 
-The Next.js development server will use Turbopack and is normally available at:
+Open:
 
 ```text
 http://localhost:3000
 ```
 
-After startup, open that address in a browser. Application changes should be reflected by the development server without requiring a manual restart.
+The development server uses Turbopack and should reflect source changes automatically.
 
 ## Available scripts
 
-Run the following commands from the repository root.
+Run all commands from the repository root.
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Starts the Next.js development server with Turbopack |
-| `npm run build` | Creates an optimized production build |
-| `npm run start` | Runs the previously built application |
-| `npm run lint` | Runs the configured Next.js ESLint checks |
-| `npm run typecheck` | Runs TypeScript without emitting JavaScript |
+| `npm run dev` | Start the Next.js development server with Turbopack |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Run the existing production build |
+| `npm run lint` | Run Next.js ESLint checks |
+| `npm run typecheck` | Run TypeScript validation without emitting output |
 
-### Recommended local validation
+### Recommended validation sequence
 
-Before opening a pull request or merging changes, run:
+Before opening a pull request or publishing a release, run:
 
 ```bash
 npm run lint
@@ -188,126 +267,186 @@ npm run typecheck
 npm run build
 ```
 
-These checks catch different classes of issues:
+These commands verify different concerns:
 
-- **Linting** evaluates code quality and framework conventions.
-- **Type checking** verifies TypeScript correctness.
+- **Linting** finds code and framework quality issues.
+- **Type checking** identifies invalid or unsafe TypeScript usage.
 - **Building** confirms that Next.js can generate the production application.
 
-## Application structure
+## Project structure
 
 ```text
 Trustorcom/
-├── .github/                 # Repository automation, issues, and contribution guidance
-│   ├── ISSUE_TEMPLATE/
-│   └── workflows/
+├── .github/
+│   ├── ISSUE_TEMPLATE/       # Bug report and feature request templates
+│   └── workflows/            # Continuous integration configuration
 ├── public/
-│   └── images/              # Publicly served logos, projects, and landing assets
+│   └── images/               # Logos, landing imagery, and project assets
 ├── src/
-│   ├── app/                 # App Router layouts, pages, and global styles
-│   │   └── (landing)/       # Public landing-page route group
-│   ├── assets/              # Imported source assets
-│   ├── components/          # Shared and domain-oriented UI components
-│   ├── constants/           # Navigation and route definitions
-│   └── databases/           # Static content collections
-├── next.config.ts           # Next.js configuration
-├── package.json             # Dependencies and project scripts
-├── tsconfig.json            # TypeScript configuration
-└── README.md
+│   ├── app/                  # App Router layouts and public routes
+│   ├── assets/               # Imported application assets
+│   ├── components/           # Shared and domain-specific UI components
+│   ├── constants/            # Navigation and route constants
+│   └── databases/            # Static website content collections
+├── next.config.ts            # Next.js configuration
+├── package.json              # Dependencies and scripts
+├── tsconfig.json             # TypeScript configuration
+└── README.md                 # Project documentation
 ```
 
 ### Routing
 
-Next.js file-system routing is located in `src/app`. A route is created by placing a `page.tsx` file in a route directory. The `(landing)` directory is a route group, not a URL segment.
+Next.js App Router routes are located in `src/app`. A public route is created with a `page.tsx` file inside the appropriate directory.
+
+Directories wrapped in parentheses, such as `(landing)`, are route groups. They organize code without changing the URL.
 
 ### Components
 
-Reusable interface elements live in `src/components`. Components should remain focused, typed, and consistent with the existing Tailwind and accessibility patterns.
+Reusable components belong in `src/components`. Components should remain focused, typed, readable, responsive, and consistent with existing UI patterns.
 
 ### Static content
 
-Navigation links and editorial or project content currently live in `src/constants` and `src/databases`. This approach is suitable for static presentation but should be replaced or supplemented with a CMS or database as the content volume and editorial workflow grow.
+Navigation and project-style content currently live in `src/constants` and `src/databases`. As content grows, consider a structured CMS or typed content repository rather than embedding large data collections directly in page components.
 
 ## Routes
 
-The primary public routes currently include:
+The currently implemented public route areas include:
 
 | Route | Description |
 | --- | --- |
-| `/` | Main Trustor Studio landing page |
-| `/about` | Organization mission, information, and related links |
-| `/projects` | Project and article overview |
+| `/` | Main Trustorcom company and trust-infrastructure landing page |
+| `/about` | Company mission and related information |
+| `/projects` | Project and editorial content overview |
 
-Additional navigation entries exist for areas such as blogs and roadmaps. If a destination does not yet exist, it should be implemented or hidden until it is ready for publication.
+Navigation may also reference additional areas such as blogs and roadmaps. Before release, confirm that every public link leads to a real page or remove links that do not yet represent live functionality.
 
-## Content and configuration
+## Content management
 
-### Global metadata
+### Brand information
 
-Primary page metadata is defined in `src/app/layout.tsx`. Update the title and description there for site-wide metadata such as the browser title and basic search description.
+Keep repeated brand data consistent across metadata, headers, footers, project pages, and README documentation. Common details include:
 
-### Fonts
+- Company name
+- Studio name
+- Logo and brand colors
+- Contact address
+- Official social links
+- Product names
+- Legal and privacy information
 
-The global layout loads the Geist Sans and Geist Mono font families through `next/font/google`. These fonts are exposed through CSS variables for use by the application's Tailwind styles.
+### Game portfolio
+
+When game information is added, maintain a consistent record for every title:
+
+- Official name
+- Short and full descriptions
+- Genre and themes
+- Target platform
+- Release or availability status
+- Developer and publisher
+- Trailer and screenshot assets
+- System requirements
+- Official support or store links
+- ESRB, PEGI, or other rating information when applicable
 
 ### Images
 
-Static images are stored in `public/images`. When adding application assets:
+Store public images in `public/images` or an appropriate asset directory. For website assets:
 
-- Prefer `next/image` for optimized rendering
-- Use descriptive alternative text for meaningful images
+- Use `next/image` for optimized delivery
+- Provide meaningful alternative text
 - Use empty alternative text for decorative images
-- Set appropriate sizes or fill behavior
-- Keep source assets organized by purpose
+- Verify aspect ratios at every breakpoint
+- Compress large artwork without losing important detail
+- Keep source artwork and exported web assets organized
 
-### Imports
+### Metadata
 
-The repository uses the `~/*` alias to import files from `src`. Prefer the alias for application code instead of deeply nested relative paths.
+Global metadata is defined in `src/app/layout.tsx`. Update page titles and descriptions consistently, especially before games, announcements, or new public sections are published.
+
+### External links
+
+Every external link should lead to an official or approved destination. Validate links periodically and use `noopener noreferrer` for newly opened third-party tabs.
 
 ## Development workflow
 
 1. Create a focused branch from `main`.
-2. Make a small, cohesive set of changes.
+2. Confirm whether the change affects the company presentation or a future game-specific feature.
 3. Keep Server Components as the default.
-4. Add `"use client"` only when browser APIs, state, effects, or event handlers require it.
-5. Use existing components and data patterns where practical.
-6. Keep TypeScript strict and avoid unsafe casts or `any`.
-7. Verify responsive behavior at mobile and desktop sizes.
-8. Run lint, type checking, and a production build.
-9. Open a pull request with a clear description and testing evidence.
+4. Add `"use client"` only for state, browser APIs, effects, or event handlers.
+5. Reuse existing components and content patterns.
+6. Keep TypeScript strict and avoid `any` or unsafe casts.
+7. Test desktop and mobile layouts.
+8. Test keyboard navigation and screen-reader labels.
+9. Run lint, type checking, and a production build.
+10. Open a pull request with screenshots or reproducible steps when relevant.
 
-Before submitting a change, confirm that:
+Before merging, review that:
 
-- The change matches the visual and technical style of the existing site
-- Navigation and external links remain valid
-- Images have the correct dimensions and alternative text
-- The layout does not introduce horizontal overflow
-- The page remains usable with keyboard navigation
-- No credentials or secrets have been committed
+- Company and game names are spelled consistently
+- Dates and release statuses are accurate
+- External links belong to official channels
+- Copyrighted artwork is authorized for use
+- Images are optimized and have proper alternative text
+- No private keys, accounts, API credentials, or environment secrets are committed
+- Unfinished placeholder content is not visible in production
+
+## Testing and quality assurance
+
+The repository does not currently include a dedicated unit, integration, or end-to-end test framework. Validation currently consists of:
+
+- ESLint
+- TypeScript
+- Next.js production builds
+- GitHub Actions
+- Manual responsive and browser checks
+
+When a test framework is introduced, tests should cover important behavior rather than framework behavior alone. Practical priorities include:
+
+- Navigation and mobile menu interactions
+- Route rendering
+- Metadata and page titles
+- Image and external-link failures
+- Responsive layout overflow
+- Project and content filtering
+- Form validation if forms are added
+- Authentication and account flows if they are introduced
+- Production build behavior
+
+Game projects should maintain their own engine-specific automated and manual testing. A company quality plan may include:
+
+- Unit and system testing
+- Automated gameplay tests
+- Build verification
+- Performance benchmarks
+- Cross-platform compatibility testing
+- Accessibility testing
+- Controller and input testing
+- Multiplayer network testing
+- Localization review
+- Playtesting and usability review
 
 ## Continuous integration
 
 GitHub Actions validates pull requests and pushes that target `main`.
 
-The CI workflow:
+The workflow in `.github/workflows/cicd.yml` performs:
 
-1. Checks out the repository
-2. Configures Node.js 20
-3. Restores npm dependencies
-4. Runs `npm ci`
-5. Runs linting
-6. Runs type checking
-7. Creates a production build
+1. Repository checkout
+2. Node.js 20 setup
+3. npm dependency restoration
+4. `npm ci`
+5. ESLint validation
+6. TypeScript validation
+7. Production build generation
 
-The workflow is configured in `.github/workflows/cicd.yml`.
-
-CI validates application quality but does not currently publish or deploy the website. Deployment must be performed manually or through a separate deployment workflow.
+CI validates the website but does not automatically deploy it or merge changes.
 
 ## Deployment
 
-For an initial deployment, Trustorcom can be hosted on a platform that supports Next.js, such as Vercel or another Node.js-compatible environment.
+The Next.js website can be deployed to a Node.js-compatible platform or a provider that supports Next.js applications.
 
-A typical build process is:
+The standard build sequence is:
 
 ```bash
 npm ci
@@ -315,89 +454,174 @@ npm run build
 npm run start
 ```
 
-Deployment-specific requirements may include:
+Deployment providers should be configured to:
 
-- Selecting Node.js 20
-- Installing dependencies with `npm ci`
-- Running `npm run build`
-- Serving the application on the platform's configured Node.js runtime
-- Adding environment variables before build or runtime when integrations are introduced
+- Use Node.js 20 or a supported runtime
+- Install dependencies with `npm ci`
+- Run `npm run build`
+- Serve the application using the platform's Next.js or Node.js adapter
+- Configure environment variables when a future service requires them
 
-No environment variables are required by the current static application.
+The current repository does not declare required environment variables. Production secrets and credentials must be configured in the hosting provider rather than committed to Git.
+
+## Game development roadmap
+
+The repository does not currently contain confirmed game titles or engine choices. Any game roadmap must be based on publicly approved product information.
+
+A useful public roadmap should:
+
+- Communicate milestones in a clear and honest way
+- Avoid promising a release date before the team is confident
+- Explain major upcoming features
+- Distinguish confirmed work from experimental ideas
+- Update or remove outdated milestones
+- Link to relevant news, demos, or playtests
+- Respect competitive, partner, and confidentiality obligations
+
+A future game project page may include:
+
+- Project name and visual identity
+- Genre
+- Target platforms
+- Development status
+- Gameplay summary
+- Core features
+- Trailer and screenshots
+- Store and community links
+- Credits
+- Minimum and recommended system requirements
+- Localization languages
+- Rating and age guidance
+- Support and bug-report channels
 
 ## AI-assisted development
 
-Repository-wide guidance is available in `.github/copilot-instructions.md`. VS Code project agents and reusable procedures can also be found in the repository's `.github` configuration.
+Repository-wide engineering guidance is available in `.github/copilot-instructions.md`. Repository agents and reusable procedures are also stored in `.github`.
 
-AI-assisted contributors should:
+AI-assisted contribution should:
 
-- Follow existing repository conventions
+- Follow existing code and documentation conventions
 - Make focused changes
-- Avoid introducing unrequested infrastructure
-- Preserve the existing application behavior
-- Run the relevant validation commands
-- Report checks that could not be completed
+- Avoid inventing product details
+- Keep official claims verifiable
+- Do not expose sensitive company or player information
+- Never commit secrets or private data
+- Preserve accessible and responsive behavior
+- Run relevant validation commands
+- Clearly report incomplete or unverified work
 
-The repository configuration assists development but does not itself grant AI systems access or permissions. For unattended work on GitHub, maintainers must still create a scoped issue, configure repository or organization policies, and assign work through a GitHub Copilot plan that is available to the account.
+AI tools can assist with implementation and documentation, but human maintainers remain responsible for reviewing claims, approvals, branding, legal language, release dates, ratings, and any material affecting players or partners.
 
 ## Troubleshooting
 
-### Dependencies fail to install
+### Dependencies cannot be installed
 
-Remove an incomplete installation and restore from the lockfile:
+Run:
 
 ```bash
 npm ci
 ```
 
-If the error persists, verify that Node.js is version 20 or a compatible supported version and inspect npm's output for package-specific conflicts.
+Confirm that Node.js 20 or a compatible supported version is active and inspect npm's package-specific errors.
 
-### The development server cannot start
+### The development server does not start
 
-Common checks include:
+Check that:
 
-- Confirming that port `3000` is available
-- Re-running `npm ci`
-- Checking for a syntax or module-resolution error in TypeScript files
-- Restarting the terminal and development server
+- Port `3000` is available
+- Dependencies have been installed
+- Source files contain no TypeScript or module syntax errors
+- The project is being run from the repository root
 
-### TypeScript errors appear after a dependency change
+### TypeScript validation fails
 
-Reinstall dependencies and rerun:
+Reinstall dependencies and run:
 
 ```bash
 npm ci
 npm run typecheck
 ```
 
-Dependency updates should be intentional and accompanied by validation of the related application code.
+Resolve type errors in the reported source files before changing compiler settings.
 
-### A build succeeds locally but fails in CI
+### The production build fails
 
-Compare the Node.js version, package installation process, and environment. CI uses Node.js 20 and `npm ci`, while local machines may resolve dependencies or environment settings differently.
+Run:
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+Compare local Node.js and npm behavior with GitHub Actions if the failure only occurs in CI.
+
+### A public route returns an error
+
+Verify that:
+
+- A `page.tsx` file exists in the route directory
+- Import paths match the real files
+- Static content has the required fields
+- Public image paths exist
+- External links are optional and do not control critical rendering
 
 ## Contributing
 
-Contributions are welcome in the form of bug fixes, visual improvements, content updates, accessibility improvements, and focused feature work.
+Contributions are welcome when they improve the Trustorcom website, documentation, accessibility, maintainability, or approved public game information.
 
-For a useful contribution:
+Before contributing:
 
-1. Search existing issues before creating a new one.
-2. Use the repository issue templates for bugs or feature requests.
-3. Describe the problem and expected behavior.
-4. Keep the scope focused and measurable.
-5. Include screenshots or reproducible steps for UI changes.
-6. Update directly related documentation.
-7. Run and report validation commands.
+1. Search existing issues.
+2. Use the appropriate bug or feature issue template.
+3. Describe the expected and actual behavior.
+4. Keep changes narrowly scoped.
+5. Include screenshots or reproduction steps for UI issues.
+6. Verify that claims and assets are approved for public use.
+7. Run relevant validation commands.
+8. Document known limitations.
 
-Recommended pull request information includes:
+Pull requests should explain:
 
 - What changed
 - Why the change is needed
-- Which routes or components are affected
-- What was tested
-- Any known limitations or follow-up work
+- Which pages or components are affected
+- How the change was tested
+- Whether additional follow-up work is required
+
+Do not add placeholder game names, fabricated release dates, unlicensed artwork, hidden trackers, or speculative company information to public-facing pages.
+
+## Security
+
+Never commit:
+
+- API keys
+- Passwords
+- Private signing keys
+- Access tokens
+- Production database credentials
+- Personal player information
+- Internal account data
+- Confidential build or distribution credentials
+
+Use environment variables and hosting-provider secret management for deployment credentials. Security issues should be reported through a private and official Trustorcom channel when one is available.
+
+If account systems, player services, payment systems, multiplayer backends, or analytics are added, perform threat modeling and follow secure authentication, authorization, data retention, and privacy practices.
+
+## Community
+
+Trustorcom's community should be built on:
+
+- Respectful communication
+- Clear and accessible updates
+- Honest product information
+- Responsible moderation
+- Safe participation
+- Useful player feedback
+- Consistent support
+
+Official community links should only be published when the corresponding channel is under Trustorcom's control or has a confirmed relationship with the studio.
 
 ## License
 
-A license file is not currently included in this repository. Until an explicit license is added, the source should not be assumed to be licensed for reuse, redistribution, modification, or commercial use.
+A license file is not currently included in this repository. Until Trustorcom explicitly adds a license, the contents should not be assumed to be open for reuse, redistribution, modification, or commercial use.
