@@ -1,4 +1,4 @@
-type NavbarItem = {
+﻿export type NavbarItem = {
   id: number | string;
   title: string;
   href: string;
@@ -12,23 +12,23 @@ export const navbars: NavbarItem[] = [
   },
   {
     id: 2,
+    title: "Games",
+    href: "/games",
+  },
+  {
+    id: 3,
     title: "About",
     href: "/about",
   },
   {
-    id: 3,
+    id: 4,
     title: "Products",
     href: "/products",
   },
   {
-    id: 4,
+    id: 5,
     title: "Careers",
     href: "/careers",
-  },
-  {
-    id: 5,
-    title: "How We Hire",
-    href: "/howwehire",
   },
   {
     id: 6,

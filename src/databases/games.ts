@@ -1,4 +1,4 @@
-export type GameVisual = "nebula" | "ember";
+﻿export type GameVisual = "nebula" | "ember";
 
 export type Game = {
   slug: string;
@@ -19,18 +19,18 @@ export const games: Game[] = [
     slug: "starfall",
     number: "01",
     title: "Starfall",
-    tagline: "Khám phá những thế giới chưa được kể.",
-    genre: "Phiêu lưu · Hành động",
+    tagline: "Explore worlds that haven't been told yet.",
+    genre: "Adventure · Action",
     platform: "PC · Console",
-    status: "Đang phát triển",
+    status: "In development",
     description:
-      "Một cuộc phiêu lưu đưa người chơi qua những vùng đất kỳ ảo, nơi mỗi lựa chọn mở ra một hướng đi mới.",
+      "A journey across fantastical lands where every choice opens a new direction.",
     overview:
-      "Starfall là concept game phiêu lưu hành động tập trung vào khám phá, kể chuyện và những lựa chọn của người chơi. Đây là nội dung minh họa cho trang giới thiệu; thông tin chính thức sẽ được cập nhật khi game được công bố.",
+      "Starfall is an adventure-action concept focused on exploration, storytelling, and player choice. Details may change as the project develops.",
     features: [
-      "Khám phá thế giới được xây dựng giàu chi tiết",
-      "Theo dõi câu chuyện qua lựa chọn của người chơi",
-      "Trải nghiệm phiêu lưu được thiết kế cho chơi đơn",
+      "Explore richly crafted worlds",
+      "Follow a story shaped by player choices",
+      "A single-player adventure built for discovery",
     ],
     visual: "nebula",
   },
@@ -38,18 +38,18 @@ export const games: Game[] = [
     slug: "emberbound",
     number: "02",
     title: "Emberbound",
-    tagline: "Tập hợp đồng đội. Viết nên chiến thuật của riêng bạn.",
-    genre: "Chiến thuật · Nhập vai",
+    tagline: "Gather your team. Shape your own strategy.",
+    genre: "Tactics · RPG",
     platform: "PC",
-    status: "Đang phát triển",
+    status: "In development",
     description:
-      "Một concept game chiến thuật nhập vai, nơi xây dựng đội hình và phối hợp kỹ năng quyết định cục diện trận đấu.",
+      "A tactical RPG concept where team composition and skill combinations shape every battle.",
     overview:
-      "Emberbound là concept game chiến thuật nhập vai với trọng tâm là xây dựng đội hình và thử nghiệm nhiều cách phối hợp. Đây là nội dung minh họa cho trang giới thiệu; chi tiết về gameplay và ngày phát hành sẽ được cập nhật sau.",
+      "Emberbound is a tactical RPG concept centered on building a team and experimenting with different skill combinations. Gameplay and release details will be shared later.",
     features: [
-      "Xây dựng đội hình theo phong cách chơi riêng",
-      "Kết hợp kỹ năng để tạo lợi thế chiến thuật",
-      "Mở rộng thế giới và nội dung qua các bản cập nhật",
+      "Build a team around your own play style",
+      "Combine skills to create tactical advantages",
+      "Expand the world and content through future updates",
     ],
     visual: "ember",
   },

@@ -4,7 +4,7 @@ export const projects = [
   {
     id: "1",
     title: "Beyond Financial Sovereignty: Democratizing Treasury Administration",
-    image: images.landing01,
+    image: images.blockchain,
     date: "2025-07-14",
     author: "James Dunseith",
     action: "Blog Post",
@@ -14,7 +14,7 @@ export const projects = [
   {
     id: "2",
     title: "The Future of On-Chain Governance: Risks & Opportunities",
-    image: images.landing02,
+    image: images.code,
     date: "2025-07-10",
     author: "Mira Chan",
     action: "Blog Post",
@@ -24,7 +24,7 @@ export const projects = [
   {
     id: "3",
     title: "Treasury Diversification in Volatile Markets",
-    image: images.landing03,
+    image: images.globalNetwork,
     date: "2025-06-28",
     author: "Luis Fernandez",
     action: "Blog Post",
@@ -34,7 +34,7 @@ export const projects = [
   {
     id: "4",
     title: "Designing Incentive Systems That Actually Work",
-    image: images.landing04,
+    image: images.team,
     date: "2025-06-15",
     author: "Emily Hart",
     action: "Blog Post",
@@ -44,7 +44,7 @@ export const projects = [
   {
     id: "5",
     title: "Multi-Sig vs Smart Contract: Choosing the Right DAO Treasury Stack",
-    image: images.landing01,
+    image: images.dataCenter,
     date: "2025-05-30",
     author: "Keiran Patel",
     action: "Blog Post",
