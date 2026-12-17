@@ -2,26 +2,24 @@ import { images } from "~/public/images";
 
 export const protocols = [
   {
-    color: "blue",
-    image: images.landing01,
+    color: "violet",
+    image: images.globalNetwork,
     title: "Global Connection",
     description:
-      "Shared, immutable records of credentials and achievements across the entire network, enabling, Shared, immutable records of credentials and achievements across the entire network, enabling",
+      "Shared, immutable records of credentials and achievements across the entire network, enabling trusted collaboration at scale.",
   },
-
   {
-    color: "green",
-    image: images.landing02,
+    color: "cyan",
+    image: images.dataCenter,
     title: "Local Infrastructure",
     description:
-      "Shared, immutable records of credentials and achievements across the entire network, enabling, Shared, immutable records of credentials and achievements across the entire network, enabling",
+      "A resilient foundation that keeps everyday workflows fast, private, and dependable for every studio team.",
   },
-
   {
-    color: "purple",
-    image: images.landing03,
+    color: "indigo",
+    image: images.blockchain,
     title: "Access Tokens",
     description:
-      "Shared, immutable records of credentials and achievements across the entire network, enabling, Shared, immutable records of credentials and achievements across the entire network, enabling",
+      "Clear, verifiable access and ownership signals that make digital contributions easier to recognize and reward.",
   },
 ];

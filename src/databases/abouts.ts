@@ -4,32 +4,29 @@ import { publicRouters } from "~/constants/routers";
 export const abouts = [
   {
     id: 1,
-    title: "Cardano2vn Whitepaper",
-    description:
-      "Dive into our whitepaper to explore the foundations of Andamio's trust protocol and distributed work platform trust protocol and distributed work platform.",
+    title: "Whitepaper",
+    description: "Learn more about Trustorcom's vision, principles, and approach to building meaningful digital experiences.",
     icon: Paper,
-    href: "",
+    href: publicRouters.about,
     color: "blue",
-    action: "Read More",
+    action: "Read more",
   },
   {
     id: 2,
-    title: "Out Team",
-    description:
-      "Dive into our whitepaper to explore the foundations of Andamio's trust protocol and distributed work platform trust protocol and distributed work platform.",
+    title: "Our team",
+    description: "Meet the people behind Trustorcom and the values that shape how we create together.",
     icon: Team,
-    href: publicRouters.member,
+    href: publicRouters.careers,
     color: "green",
-    action: "Meet The Team",
+    action: "Meet the team",
   },
   {
     id: 3,
-    title: "Out Technology",
-    description:
-      "Dive into our whitepaper to explore the foundations of Andamio's trust protocol and distributed work platform trust protocol and distributed work platform.",
+    title: "Our work",
+    description: "Explore the products and worlds we are building across games, AI, and trust-focused experiences.",
     icon: Tech,
-    href: publicRouters.technology,
+    href: publicRouters.products,
     color: "purple",
-    action: "Learn More",
+    action: "Explore work",
   },
 ];
